@@ -95,7 +95,8 @@ What makes a good playbook:
 
 ### Change the skill, scripts or docs
 
-1. Open an issue first for anything bigger than a fix, so we can agree on the approach.
+1. Check [what is open to contributions](#whats-open-to-contributions). Open an issue first for
+   anything bigger than a fix, so we can agree on the approach.
 2. Fork, then branch from `main`: `fix/<topic>`, `docs/<topic>` or `playbook/<slug>`.
 3. Make the change. Keep to the conventions below.
 4. Test it (see below) and fill in the pull request template.
@@ -146,6 +147,46 @@ Conventions:
   `skills/wp2next/CHANGELOG.md` (Keep a Changelog format). If you change config keys or a reference
   script that gets copied into projects, add it to that release's "Migration notes". Maintainers bump
   versions when releasing (see `RELEASING.md`).
+
+## How changes get in
+
+Every change reaches `main` through a pull request, maintainers' own changes included. `main` is
+what users install and what the website deploys from, so it only moves when a pull request has:
+
+- passed CI (see [Testing](#testing)), and
+- an approving review from an MTRC maintainer. Changes to the paths in
+  [`.github/CODEOWNERS`](.github/CODEOWNERS) need the project lead's review.
+
+Maintainers review when they can; there is no fixed response time. A pull request that skips the
+template, mixes unrelated changes or hasn't been tested may be closed with a note on what to fix.
+
+### What's open to contributions
+
+| Area | How to contribute |
+|---|---|
+| Playbooks (`skills/wp2next/references/playbooks/`) | Pull request, ideally from `wp2next contribute` |
+| Fixes to docs, the skill's instructions and scripts | Pull request |
+| New sub-commands, config keys, providers, website features | Open an issue first and agree the approach, then a pull request |
+| Legal text (`apps/web/content/legal/`) | Maintainers only. Open an issue if something is wrong |
+| Brand and site design (`packages/brand/`, `apps/web` components, styles, `DESIGN.md`) | Maintainers only. Copy fixes in `docs/` stay open. Open an issue for anything else |
+| Prices, plan recommendations and claims about the project | Maintainers only. Open an issue with a link to the source |
+| Releases and CI (versions, release headings in the changelog, `RELEASING.md`, `.github/`, `.claude-plugin/`) | Maintainers only |
+
+Pull requests from outside MTRC that change a maintainers-only area are closed with a pointer to
+open an issue instead. That isn't a judgment on the idea: these areas carry legal, brand or
+pricing commitments that MTRC has to stand behind.
+
+### AI-assisted contributions
+
+You're welcome to use an AI tool, and `wp2next contribute` drafts playbook pull requests with one.
+The person who opens the pull request is responsible for it, though. In the pull request template:
+
+- say which AI tool helped, if any;
+- confirm you have read every line of the diff and that it says what you meant;
+- confirm you ran the checks that apply.
+
+We review the change, not the tool. A pull request that reads as unreviewed AI output (invented
+facts, made-up commands or links, changes nobody asked for) is closed.
 
 ## Testing
 

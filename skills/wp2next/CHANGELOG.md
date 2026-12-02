@@ -17,6 +17,16 @@ between that version and the installed one.
 
 ## [Unreleased]
 
+### Changed
+
+- **`contribute` fills in the new pull request checklist.** It names the AI tool it ran in and
+  ticks "I have read every line of the diff" only after the user confirms they read it, as
+  CONTRIBUTING.md now asks of AI-assisted contributions.
+
+### Migration notes
+
+None.
+
 ## [2.0.0] - 2026-12-01
 
 First public release. 1.x was a single-file Claude Code skill: a fixed list of

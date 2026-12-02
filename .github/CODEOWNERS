@@ -1,0 +1,35 @@
+# Changes to these paths need the project lead's review before they can merge (see
+# CONTRIBUTING.md, "How changes get in"). Everything else needs one maintainer's review.
+# Most of these areas are maintainers only: outside pull requests that change them are closed
+# with a pointer to open an issue instead.
+
+# Legal text
+/apps/web/content/legal/        @mtrc-mhines
+
+# Brand and site design
+/packages/brand/                @mtrc-mhines
+/apps/web/src/                  @mtrc-mhines
+/apps/web/public/               @mtrc-mhines
+/apps/web/DESIGN.md             @mtrc-mhines
+/apps/web/PRODUCT.md            @mtrc-mhines
+/DESIGN.md                      @mtrc-mhines
+
+# Prices and claims
+/README.md                      @mtrc-mhines
+/docs/start/README.md           @mtrc-mhines
+/docs/start/1-pick-your-ai-tool.md  @mtrc-mhines
+/docs/guides/accounts-and-plans.md  @mtrc-mhines
+
+# The safety net for client information
+/skills/wp2next/scripts/scrub-check.py  @mtrc-mhines
+
+# Releases, CI and project policy
+/.github/                       @mtrc-mhines
+/.claude-plugin/                @mtrc-mhines
+/skills/wp2next/CHANGELOG.md    @mtrc-mhines
+/scripts/                       @mtrc-mhines
+/RELEASING.md                   @mtrc-mhines
+/CONTRIBUTING.md                @mtrc-mhines
+/CODE_OF_CONDUCT.md             @mtrc-mhines
+/SECURITY.md                    @mtrc-mhines
+/LICENSE                        @mtrc-mhines
