@@ -21,9 +21,9 @@ What it checks:
 
 - **Tools:** Node.js 24, pnpm 11 (11.10.0 recommended, the version new sites pin), Python 3.9+, git,
   GitHub CLI, Vercel CLI, Sanity CLI, curl, and wp2next's own file helpers (`fsutil.py`, so `rsync` is
-  not needed). On Windows also PowerShell 7, the execution policy, Git for Windows and long paths.
+  not needed).
 - **Logins:** GitHub (and that you can reach the organization in your config), Vercel (and your team),
-  Sanity. It prints the account name, never a token, and never runs a login for you.
+  Sanity. It prints the account name, never a token.
 - **Secret store:** that the backend in your config is installed and signed in.
 - **Local:** the Local app and your sites folder. `doctor <site>` also checks that site is running and
   that its database is reachable.
@@ -35,10 +35,10 @@ What it checks:
 - **Inside a project:** `.nvmrc` is `24`, the Node and pnpm pins, a single lockfile, form destination
   keys present (names only), and whether the project was built by an older wp2next (then it suggests
   [`upgrade`](upgrade.md)).
-- **Platform:** macOS, native Windows and Linux. On Windows it also checks the PowerShell version
-  and execution policy, winget, the Python launcher (`py`), Git for Windows, Local's Windows install,
-  long-path support, and warns on Windows 10 that Playwright (screenshots and parity) isn't supported
-  there. Setup and fixes: [Windows](../../guides/windows.md).
+- **Platform:** macOS, native Windows and Linux. On Windows it also checks for PowerShell 7 and the
+  execution policy, winget, the Python launcher (`py`), Git for Windows, Local's Windows install,
+  long-path support, and warns on Windows 10 that Playwright (screenshots and parity) isn't
+  supported there. Setup and fixes: [Windows](../../guides/windows.md).
 
 ## Arguments and options
 

@@ -12,7 +12,7 @@ yours. It's optional, never automatic, and you see the exact text before anythin
   whether to try it.
 - You built the site for someone else and they'd like it shown in the website's showcase.
 
-Skip it if you'd rather not. Saying no sends nothing, and you won't be asked again.
+If you say no, you won't be asked again.
 
 ## What it costs
 

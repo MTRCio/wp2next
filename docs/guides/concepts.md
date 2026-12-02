@@ -7,8 +7,8 @@ Terms are defined in the [glossary](../glossary.md).
 
 ## What a build produces
 
-wp2next is an Agent Skill. Your agent reads its instructions and rebuilds a WordPress site (read from
-a copy in Local, never written to) as a pnpm monorepo:
+wp2next is an Agent Skill. Your agent reads its instructions and rebuilds a WordPress site from a
+copy in Local as a pnpm monorepo:
 
 | Folder | What it is |
 |---|---|
@@ -91,8 +91,7 @@ In pixel and faithful mode, **nothing may change the look until you sign off par
 
 After sign-off, the agent offers `optimize`: it splits findings into safe fixes (applied, then
 verified with a parity re-run) and design-changing ones (each proposed as a departure). A later change
-that moves desktop pixels means re-running parity; if it fails, the sign-off is cleared. Facelift has
-no parity gate.
+that moves desktop pixels means re-running parity; if it fails, the sign-off is cleared.
 
 ## The two config files
 

@@ -18,8 +18,7 @@ You can look at it without switching anything on. The page always works on previ
 
 ## What it costs
 
-Nothing. It's part of every site wp2next builds. Switching it on for the live site is one setting in
-Vercel and a redeploy.
+Nothing. It's part of every site wp2next builds.
 
 ## Do this
 
@@ -39,7 +38,7 @@ Vercel and a redeploy.
 ## You'll know it worked when
 
 - `https://yourdomain.com/brand/` opens the guide.
-- It still doesn't show up in search results. Search engines are told not to list it even when it's on.
+- It still doesn't show up in search results, even when it's on.
 
 ## If something goes wrong
 

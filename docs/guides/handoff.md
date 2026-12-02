@@ -323,7 +323,7 @@ stand.
 wp2next keeps a public count of finished migrations for its website. Taking part is optional and
 never automatic.
 
-**When it's asked.** Once, when the last migration phase (12, Handover) passes its checkpoint. That
+**When it's asked.** Once, when the last migration phase (12, go-live) passes its checkpoint. That
 is usually just before you run `wp2next handoff`, while you still have the project open. You can
 answer later instead: run `wp2next report` at any time, before or after the handover, in the
 project's folder. Your answer is saved in `wp2next.json` and you won't be asked again.

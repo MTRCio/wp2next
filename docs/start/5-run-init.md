@@ -79,8 +79,7 @@ pick `Sites`, and open the agent chat (Cmd+I on a Mac, Ctrl+I on Windows; mode *
 step 1).
 <!-- /tools -->
 
-   **Your AI tool will ask before it runs things.** Before it runs a command or changes a file, your
-   AI tool shows what it wants to do and waits for you. That's a safety feature; keep it on.
+   **Your AI tool will ask before it runs things.** That's a safety feature; keep it on.
 
 <!-- tools -->
 **Claude desktop**
@@ -193,15 +192,13 @@ $wp2next doctor
 ## You'll know it worked when
 
 - You said yes to the summary table and the AI tool says your settings were saved (in
-  `~/.config/wp2next/config.json`, on Windows `C:\Users\<you>\.config\wp2next\config.json`; it
-  holds no secrets).
+  `~/.config/wp2next/config.json`, on Windows `C:\Users\<you>\.config\wp2next\config.json`).
 - `doctor` reports no problems, or only ones you've chosen to leave (for example an optional tool).
 
 ## If something goes wrong
 
-- **Codex keeps asking for approval, or downloads fail.** Codex's sandbox asks before writing outside
-  your folder and turns network access off. Approve the prompts as they come; see
-  [AI environments → Permissions](../guides/ai-environments.md#permissions-sandbox).
+- **Codex keeps asking for approval, or downloads fail.** That's Codex's sandbox; approve the
+  prompts as they come (see item 1).
 - **Your AI tool keeps asking before each command or change.** That's normal: see "Your AI tool will
   ask before it runs things" in item 1.
 - **The Claude app shows an older layout** (the folder and environment controls above the message

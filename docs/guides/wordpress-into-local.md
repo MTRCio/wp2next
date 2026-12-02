@@ -52,7 +52,7 @@ You can connect one account per host. ([Local Connect docs](https://localwp.com/
 
 ## Option 2: a migration plugin
 
-Works with any host. You need a WordPress admin login.
+Works with any host.
 
 1. On the live site, install **WP Migrate Lite** (free; Local recommends it). Export the site as a
    `.zip`, including the database and the `wp-content` files.
@@ -71,8 +71,6 @@ Other plugins:
   it. Whether Local's own import accepts their archives directly wasn't confirmed.
 
 ## Option 3: copy the files and database by hand
-
-For when you have hosting access but no admin login.
 
 1. From the host, download:
    - the `wp-content` folder (via the file manager or an SFTP app)

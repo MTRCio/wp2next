@@ -24,7 +24,7 @@ Turns what a migration taught you into a shareable playbook and, if you agree, a
 4. **Scrub check**, which must pass: no domain, URLs, project code, account names, IDs, emails,
    phones, people's or business names, addresses, paths, site copy, screenshots or secrets.
 5. **Shows the diff** and asks: open a pull request, edit, or keep it local.
-6. **Pull request** with the GitHub CLI, one yes per step, in a scratch folder outside the client
+6. **Pull request** with the GitHub CLI, in a scratch folder outside the client
    project so no client file can be committed by accident. Without the CLI, it tells you how to do
    the same in GitHub's website, or suggests [`feedback lesson`](feedback.md) instead.
 

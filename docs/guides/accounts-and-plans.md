@@ -1,7 +1,5 @@
 # Accounts and plans
 
-> [!NOTE]
-> For people running migrations (freelancers, agencies, developers). Moving your own site? See the [plain-language version](../start/3-create-accounts.md).
 
 The new site lives on three services:
 
@@ -15,8 +13,7 @@ to **HubSpot** or **monday.com**. Those accounts are covered in [Forms: Resend, 
 monday.com](#forms-resend-hubspot-mondaycom) below.
 
 Before you create anything, decide **who owns each account**. Moving things between owners later is
-possible, but it is extra work and some settings don't move. This page explains the choices and ends
-with a recommended setup for each kind of user.
+possible, but it is extra work and some settings don't move.
 
 Prices and limits were checked in December 2026. They change, so check the linked pages before you
 pay.
@@ -226,18 +223,15 @@ sends more than 100 emails on a busy day.
 These are our recommendations, based on the plans above. They aren't official advice from GitHub,
 Vercel or Sanity.
 
-The ownership model decides **whose** accounts the site lives in. Pick the model first, then the
-accounts follow from it. With **client-owned** (our recommendation for anyone building for someone
-else), the repo, the Vercel project and the Sanity project are created in the client's accounts from
-day one and you are invited in, so there is nothing to transfer at the end. Your own organization or
-team is only used for maker-owned work.
+Pick the ownership model first; the accounts follow from it. Your own organization or team is only
+used for maker-owned work.
 
 ### Site owner (it's your own business site)
 
 | Service | Pick |
 |---|---|
 | GitHub | Your personal account is fine. A free organization in your business's name is better if a contractor or employee will ever work on the code. |
-| Vercel | Your own Pro team ($20/month). Not Hobby: a business site is commercial use, even when it's yours. |
+| Vercel | Your own Pro team ($20/month). |
 | Sanity | Free, in your own organization |
 | Forms | Resend Free in your own account; add HubSpot or monday.com only if you already use them |
 | Ownership | client-owned (you are the client, so you own everything) |
@@ -280,11 +274,11 @@ redirect. Afterwards, update your local copy with `git remote set-url origin <ne
 private repo to a Free account removes branch protection.
 Source: [docs.github.com: Transferring a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository)
 
-**Vercel project.** Project → **Settings → General → Transfer Project**. You must be an Owner of your
-team and a member of the client's team, and the client's team needs a payment method (it should be on
-Pro anyway, because the site is commercial). Domains, environment variables and the Git link move;
-integrations (including Sanity's) do not, so re-add them. After a GitHub transfer, check the Vercel
-project is still connected to the repo (checked 2026-12, see [handoff.md](handoff.md) for sources).
+**Vercel project.** Project → **Settings → General → Transfer Project**. You must be an Owner of
+your team and a member of the client's team, and the client's team needs a payment method. Domains,
+environment variables and the Git link move; integrations (including Sanity's) do not, so re-add
+them. After a GitHub transfer, check the Vercel project is still connected to the repo (checked
+2026-12, see [handoff.md](handoff.md) for sources).
 
 **Sanity project.** Sanity projects can be moved to another organization from
 [sanity.io/manage](https://www.sanity.io/manage). Check that API tokens, CORS origins and the webhook
@@ -297,10 +291,9 @@ you created, so your old copy stops working. See [secrets.md](secrets.md).
 client rotates each key or token you used (`RESEND_API_KEY`, `HUBSPOT_SK`, `MONDAY_API_TOKEN`) and
 removes your access. Details in [forms-and-crm.md](forms-and-crm.md) and [handoff.md](handoff.md).
 
-**Tracking and consent.** Google Analytics, Tag Manager and Search Console (or whichever analytics
-tool you chose) and the consent-banner account should be owned by the client from the start. GTM and
-Search Console have no "transfer ownership" button: add the client as an administrator, then remove
-yourself. See [tracking-and-search.md](tracking-and-search.md) and [handoff.md](handoff.md).
+**Tracking and consent.** Google Tag Manager and Search Console have no "transfer ownership" button:
+add the client as an administrator, then remove yourself. See
+[tracking-and-search.md](tracking-and-search.md) and [handoff.md](handoff.md).
 
 ## Next steps
 

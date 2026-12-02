@@ -46,8 +46,6 @@ How to read the tables:
 
 ## User config keys
 
-These are your defaults. Each one can also appear in `wp2next.json` to override it for one site.
-
 ### About you
 
 | Key | Type | Default | Set by | What it means |
@@ -82,7 +80,7 @@ These are your defaults. Each one can also appear in `wp2next.json` to override 
 | `vercel.plan` | enum: `hobby`, `pro`, `enterprise` | `pro` | `init` | Your Vercel plan. Hobby is for non-commercial use only (see [accounts and plans](../guides/accounts-and-plans.md)) |
 | `sanity.org` | organization ID | `""` | `init`; `migrate` interview (per site, M3 "Change for this site"); `handoff` (per site) | Sanity organization. Blank means a personal Sanity account |
 | `sanity.plan` | enum: `free`, `growth`, `enterprise` | `free` | `init` | Your Sanity plan |
-| `ownership` | enum: `client-owned`, `maker-owned-transfer-later`, `maker-owned` | `client-owned` | `init`; confirmed by `handoff` | Who owns the accounts the site lives in. Picks the [handoff](../guides/handoff.md) runbook. Per site: copied into `wp2next.json` by `config.py init-project`. Change it for one site with `config.py set ownership <value> --project` (`handoff` also confirms it) |
+| `ownership` | enum: `client-owned`, `maker-owned-transfer-later`, `maker-owned` | `client-owned` | `init`; confirmed by `handoff` | Who owns the accounts the site lives in. Picks the [handoff](../guides/handoff.md) runbook. Per site: copied into `wp2next.json` by `config.py init-project`. Change it for one site with `config.py set ownership <value> --project` |
 
 ### Secret store
 

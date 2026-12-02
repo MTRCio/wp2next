@@ -86,8 +86,7 @@ Recommended answers come first.
 | Forms and compliance | Where form messages go; spam protection (a hidden "honeypot" field is recommended); whether the business is in a regulated field, such as health, legal, finance or real estate. These answers decide what the compliance check looks for. They are not legal advice |
 | Extras and setup | A private brand guide page (recommended); whether AI tools may read your site (your choice, or decide later); the quality bar; where the project folder goes and what things are called |
 
-Then it shows the **summary table**: every name it will create, every account it will use, and any
-warnings (for example, "Hobby is for non-commercial use"). **Nothing is created until you say yes.**
+The summary table also lists any warnings (for example, "Hobby is for non-commercial use").
 The full list of questions, for the curious, is in the
 [interview question bank](../../skills/wp2next/references/interview.md).
 
@@ -95,8 +94,7 @@ The full list of questions, for the curious, is in the
 
 ## What you approve along the way
 
-The AI tool works through 12 phases, grouped into five stages, and checks its own work at the end
-of each phase. It pauses when it needs you. The main pauses:
+The 12 phases are grouped into five stages. The main pauses:
 
 - **Approve each thing it creates in your accounts**, one at a time: your Sanity project first,
   later your GitHub repository and Vercel project.
@@ -126,9 +124,6 @@ engines, and switched off on the live site unless you turn them on. See
 
 </details>
 
-> [!TIP]
-> In facelift mode, stage 3 is different: instead of matching the old look, the AI tool builds the
-> new design and you review it. See [New design](optional/new-design-facelift.md).
 
 ## Entering a private key
 
@@ -215,8 +210,8 @@ If it says "empty value", nothing was pasted: run the command again.
 ## How long things take
 
 - **The questions and summary:** roughly 20 to 30 minutes (rough guide, not measured).
-- **Stages 1 to 4:** most of the total time. The AI tool works on its own for long stretches; you
-  spend minutes at each pause. Expect to run it over several sessions for anything but a small site.
+- **Stages 1 to 4:** most of the total time; you spend minutes at each pause. Expect to run it over
+  several sessions for anything but a small site.
 - **Waiting outside your control:** Resend's domain check can take from minutes to a few hours, and
   Search Console's DNS check up to 24 hours (checked 2026-12, see
   [Forms, email and CRM](../guides/forms-and-crm.md) and

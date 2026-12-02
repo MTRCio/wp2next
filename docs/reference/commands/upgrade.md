@@ -29,10 +29,10 @@ Brings a site built with an older wp2next up to the installed version, on a bran
 6. **Re-verifies:** lint, typecheck, build, then the same captures; screenshots, routes and head tags
    must match, and Lighthouse is compared before and after.
 7. **Preview and report:** pushes the branch after your yes, checks the Vercel preview (Node 24.x,
-   pnpm 11.10.0), writes a report, records the new version, and offers a pull request. You merge.
+   pnpm 11.10.0), writes a report, records the new version, and offers a pull request.
 
 **Rollback:** before merging, delete the branch; production never changed. After merging, Vercel's
-instant rollback plus reverting the merge commit (it asks before the rollback).
+instant rollback plus reverting the merge commit.
 
 After the upgrade it offers [`optimize`](optimize.md) if parity was signed off.
 

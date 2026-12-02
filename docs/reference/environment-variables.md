@@ -1,7 +1,6 @@
 # Environment variables
 
-Every environment variable a wp2next site or the skill's scripts read: what it is, where it is set,
-whether it is a secret, when you need it, and what uses it.
+Every environment variable a wp2next site or the skill's scripts read.
 
 > [!WARNING]
 > Anything whose name starts with `NEXT_PUBLIC_` is built into the pages and sent to every visitor's

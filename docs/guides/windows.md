@@ -11,7 +11,7 @@ setup for site owners. **WSL2** (Linux inside Windows) is an advanced path for a
 developers who want their Windows machines to behave like their team's Macs; it works, but it
 needs a network bridge to Local's database, so it has more parts that can go wrong.
 
-Facts on this page were checked in December 2026 (checked 2026-12). Sources are linked next to each
+Facts on this page were checked in December 2026. Sources are linked next to each
 one; follow them if something doesn't match.
 
 ## Which path?
@@ -38,9 +38,8 @@ repo, either all Windows or all WSL.
 | macOS Keychain secret store | No (Mac only). Use a password manager, Vercel or a `.env` file ([Secrets](secrets.md)) | No |
 
 > [!WARNING]
-> **Windows 10:** Playwright doesn't support it natively, and wp2next's screenshot and parity checks
-> run on Playwright. On Windows 10, expect those checks to fail; use a Windows 11 PC, or the WSL2
-> path below.
+> **Windows 10:** expect wp2next's screenshot and parity checks to fail, because they run on
+> Playwright; use a Windows 11 PC, or the WSL2 path below.
 
 ## Native Windows (recommended)
 
@@ -320,9 +319,8 @@ UNVERIFIED this month.)
 
 ## WSL2 (advanced)
 
-For agencies and developers. You run the AI tool, Node, pnpm, Git and the project inside Linux,
-while Local keeps running on Windows. The hard part is the bridge between the two, so check each
-item below.
+You run the AI tool, Node, pnpm, Git and the project inside Linux, while Local keeps running on
+Windows. Check each item below.
 
 ### Requirements
 
@@ -461,8 +459,6 @@ packages ([Playwright](https://playwright.dev/docs/intro)).
 | "Filename too long" or `ENAMETOOLONG` | The 260-character limit | [Long paths](#long-paths-optional) and a shorter project folder |
 | Screenshots or parity checks fail to start on Windows 10 | Playwright doesn't support Windows 10 | Use Windows 11 or WSL2 |
 | `pnpm install` is very slow | Defender scans every file | The optional `Add-MpPreference` line in [step 5](#5-pnpm-11100) |
-
-More: [Troubleshooting](troubleshooting.md), [AI environments](ai-environments.md).
 
 ## Other guides
 

@@ -18,7 +18,7 @@ const COSTS = [
 const TIMES = [
   { label: "Steps 1 to 4, setup", value: "About 2 to 4 hours if you start with nothing installed, mostly downloads and creating accounts" },
   { label: "Steps 5 to 7, the rebuild", value: "Depends on your site's size and how it was built. There are no measured timings yet, so we don't give a figure" },
-  { label: "Waiting at launch", value: "New DNS records can take up to 24 hours to show everywhere" },
+  { label: "Waiting at launch", value: "New DNS records usually show everywhere within minutes to hours, up to 48 hours if your DNS provider changes" },
 ] as const;
 
 /** The note with the first mention of each service in bold, as on /start/ ("**Vercel** Pro. ..."). */

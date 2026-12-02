@@ -18,7 +18,7 @@ consent banner, forms and compliance, and quality and build setup. Most answers 
 your [`init`](init.md) defaults. It shows everything in one table and waits for your yes, then writes
 `wp2next.json` in the new project folder.
 
-**The 12 phases.** Each ends with a checkpoint; the next phase doesn't start until it passes.
+**The 12 phases.** The next phase doesn't start until the current one's checkpoint passes.
 
 | # | Phase | In plain words |
 |---|---|---|
@@ -51,7 +51,7 @@ into chat.
 
 Once phase 12 passes, it offers [`handoff`](handoff.md) and, once, [`report`](report.md) (opt-in). Along the way it suggests side
 commands where they help: `optimize` after parity sign-off, `tracking`, `seo parity` and
-`compliance` before launch, `handoff` when the client takes over, `contribute` for lessons learned.
+`compliance` before launch, `contribute` for lessons learned.
 
 ## Arguments and options
 

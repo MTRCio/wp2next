@@ -5,7 +5,7 @@
 
 wp2next is an [Agent Skill](https://agentskills.io): a folder with a `SKILL.md` file that an AI coding
 assistant reads and follows. Any assistant that supports Agent Skills can run it. This page covers
-installing each assistant (the Claude desktop app first: it's what most readers use), the plan you need, where skills live, how to install wp2next, how to run
+installing each assistant, the plan you need, where skills live, how to install wp2next, how to run
 its commands, and how to add MCP servers (connections to Vercel, Sanity and GitHub).
 
 Facts on this page were checked in December 2026. These products change quickly, so follow the source
@@ -126,7 +126,7 @@ Use one route only. Two installs (for example a synced plugin and a CLI plugin) 
 
 Type `/` in the message box, or click **+ → Slash commands**. Plugin commands are namespaced, as in the
 CLI: `/wp2next:init`, `/wp2next:migrate mysite.local`, `/wp2next:status`; the main skill is
-`/wp2next:wp2next <command>`. With route 3 they are `/wp2next init` and so on. wp2next's interview
+`/wp2next:wp2next <command>`. wp2next's interview
 questions appear as clickable choices. `@filename` adds a file to the conversation.
 
 ### Terminal and browser panes
@@ -151,15 +151,14 @@ questions appear as clickable choices. `@filename` adds a file to the conversati
   user scope, MCP servers in `~/.claude.json` and `.mcp.json`, hooks and `~/.claude/settings.json`.
   MCP setup is in [mcp-and-cli.md](mcp-and-cli.md#mcp-in-the-claude-desktop-app).
 - **Not shared:** Cowork uses plugins and connectors from your claude.ai account, not `~/.claude`.
-  Cloud sessions don't read `~/.claude/skills/`. The app has its own copy of Claude Code, which can be
-  a different version from your terminal's `claude` (check with `/status`).
+  The app has its own copy of Claude Code, which can be a different version from your terminal's
+  `claude` (check with `/status`).
 
 ### Limits that matter for wp2next
 
 - Local sessions have a 15-minute API timeout per request.
 - No `dontAsk` mode and no scripting (`--print`); the app is interactive only.
-- Plugins aren't available in WSL sessions; user- and local-scope plugins aren't available in cloud
-  sessions.
+- User- and local-scope plugins aren't available in cloud sessions.
 - Sessions started in a terminal don't appear in the app's sidebar, except through `/resume` (which
   picks up a CLI session in a local app session).
 - Worktree sessions need Git ("Git is required"); Git LFS repos need Git LFS. PR monitoring needs `gh`.
@@ -167,7 +166,7 @@ questions appear as clickable choices. `@filename` adds a file to the conversati
 ## Claude Code (terminal)
 
 Anthropic's coding assistant as a command-line tool. It also runs in VS Code and JetBrains, and
-inside the [Claude desktop app](#claude-desktop-app) (the recommended way for most readers).
+inside the [Claude desktop app](#claude-desktop-app).
 
 ### Install
 
@@ -201,8 +200,6 @@ accounts). Native Windows has no sandbox; WSL 2 does. wp2next supports native Wi
 
 The free Claude plan does **not** include Claude Code. You need Pro, Max, Ultra, Team or Enterprise, or
 an API (Console) account. (checked 2026-12, [claude.com/pricing](https://claude.com/pricing))
-
-These plans cover the Claude desktop app's Code tab too.
 
 | Plan | Price |
 |---|---|

@@ -45,17 +45,15 @@ Usually `C:\Users\<you>\Local Sites` (UNVERIFIED in Local's docs). Local needs 6
 
 4. **Write down the site's folder name** in the Local Sites folder (for example `mysite`), and check
    that Local's **Overview** tab shows the same name as the **Site domain** (`mysite` →
-   `mysite.local`). The AI tool asks for it in step 6. If the two differ, tell the AI tool both in
-   step 6.
+   `mysite.local`). The AI tool asks for it in step 6. If the two differ, tell it both.
 
 5. **Leave the site running** in Local for the whole move. wp2next reads its database, and that only
    works while the site is started.
 
 ### Fallback: no copy (public site only)
 
-If you can't get files or a database, wp2next can still work from your public website. It reads your
-content through WordPress's built-in public feed (the REST API) and saves each page as it appears.
-Use this for simple sites only. You lose:
+Without files or a database, wp2next reads your content through WordPress's built-in public feed
+(the REST API) and saves each page as it appears. Use this for simple sites only. You lose:
 
 - anything that isn't public: who your form emails go to, draft or private pages, some plugin
   settings (you'll type these in by hand)

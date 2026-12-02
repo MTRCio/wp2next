@@ -3,9 +3,8 @@
 > [!NOTE]
 > For maintainers of the wp2next repository, not for running migrations. Guides index: [README.md](README.md).
 
-The wp2next website will show how many migrations people finished with wp2next. This page is for
-maintainers of `MTRCio/wp2next`: where the number comes from, how to keep it honest, and how to
-handle showcase listings.
+The wp2next website will show how many migrations people finished with wp2next. This page covers
+where the number comes from, how to keep it honest, and how to handle showcase listings.
 
 Users send a count with `wp2next report` (`skills/wp2next/references/commands/report.md`). It is
 opt-in, offered once after `migrate` phase 12, and only after a completion check passes: all 12

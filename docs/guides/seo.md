@@ -138,7 +138,6 @@ won't promise that they do.
 AI companies use different crawlers for different jobs. Some collect pages to train models; others
 fetch pages to answer a question someone just asked. Blocking one doesn't block the other. `seo aeo`
 asks you to pick one of three options, records your answer, and `seo fix` applies it to `robots.txt`.
-wp2next never picks for you.
 
 | Option | What happens | Good to know |
 |---|---|---|

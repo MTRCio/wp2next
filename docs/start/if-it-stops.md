@@ -3,7 +3,7 @@
 A move takes many sessions, so it's normal for the AI tool to stop partway: you closed the window,
 your computer went to sleep, your AI plan hit its usage limit, or something failed. Nothing is lost.
 wp2next saves its progress after every phase, and it never changes your live WordPress site, so you
-can pick up where you left off. This page tells you how.
+can pick up where you left off.
 
 ## First: get back to where you were
 

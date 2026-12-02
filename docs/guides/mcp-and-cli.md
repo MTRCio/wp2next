@@ -1,7 +1,5 @@
 # MCP servers and command-line tools
 
-> [!NOTE]
-> For people running migrations (freelancers, agencies, developers). Moving your own site? See the [plain-language version](../start/2-install-wp2next.md).
 
 wp2next talks to GitHub, Vercel and Sanity in two ways:
 
@@ -116,8 +114,7 @@ through your browser. Source: [vercel.com/docs/agent-resources/vercel-mcp](https
 
 `vercel mcp` also sets it up for Claude Code, Claude desktop, Cursor and VS Code.
 
-Vercel's security advice: check the URL is exactly `mcp.vercel.com`, and keep confirmations on,
-because the server has the same access as your Vercel account.
+Vercel's security advice: check the URL is exactly `mcp.vercel.com`.
 
 ## Sanity
 
@@ -300,12 +297,13 @@ a Resend key into chat to "let the assistant set it up".
 
 ### HubSpot and monday.com
 
-wp2next uses plain HTTPS calls to HubSpot's and monday.com's APIs from the site; there is nothing to
-install on your computer. Whether either company's own MCP servers or AI connectors are useful here
-was not checked (UNVERIFIED, 2026-12); you don't need them. To read board, group and column IDs in
-monday.com, turn on Developer mode (avatar → monday.labs) or let `migrate` look them up with the token
-once it is stored. To find a HubSpot form's GUID, open the form in HubSpot's form editor: it is usually
-the long ID in the address bar, and [forms-and-crm.md](forms-and-crm.md) shows other ways. Both are IDs, not secrets, and go in `wp2next.json`.
+wp2next uses plain HTTPS calls to HubSpot's and monday.com's APIs from the site. Whether either
+company's own MCP servers or AI connectors are useful here was not checked (UNVERIFIED, 2026-12). To
+read board, group and column IDs in monday.com, turn on Developer mode (avatar → monday.labs) or let
+`migrate` look them up with the token once it is stored. To find a HubSpot form's GUID, open the
+form in HubSpot's form editor: it is usually the long ID in the address bar, and
+[forms-and-crm.md](forms-and-crm.md) shows other ways. Both are IDs, not secrets, and go in
+`wp2next.json`.
 
 ## Other tools `doctor` checks
 

@@ -100,8 +100,6 @@ python3 <skill>/scripts/secrets.py {put KEY | has KEY | list | run -- CMD [ARGâ€
 
 Platform notes:
 
-- **Every shell.** It's the same command in PowerShell, Command Prompt, Git Bash, zsh and bash. On
-  Windows, call it as `py <skill>\scripts\secrets.py â€¦`.
 - **`keychain` is macOS only.** On Windows or Linux it stops with a clear error; `info` says the
   keychain isn't available on this system.
 - **Piping a value in on Windows:** use PowerShell 7. Windows PowerShell 5.1 turns non-ASCII text into
@@ -144,8 +142,8 @@ Exit codes: `0` ok, `1` failure or not found, `2` usage error.
 
 ## version.py
 
-Read-only. Reports facts that `update`, `changelog` and `uninstall` act on; it never installs or
-deletes anything. Output is JSON unless noted.
+Read-only. Reports facts that `update`, `changelog` and `uninstall` act on. Output is JSON unless
+noted.
 
 ```bash
 python3 <skill>/scripts/version.py {check,installed,method,latest,locations,compare,changelog,projects,release-check} ...
@@ -223,9 +221,6 @@ list is in the comment at the top of the file (`--help` only prints the summary)
 Automated gap scan for privacy, consent, accessibility (axe), form consent and security hygiene. It
 loads pages in a headless browser and never clicks consent banners or submits forms.
 
-> [!WARNING]
-> Not legal advice. The report flags gaps for a person (and, where needed, a lawyer) to review. See
-> [Compliance](../guides/compliance.md).
 
 ```bash
 node <skill>/scripts/compliance-scan.mjs --base <url> [--urls <file|sitemap url>] [--regions us,eu-uk] \

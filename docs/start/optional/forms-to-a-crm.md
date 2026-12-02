@@ -57,9 +57,8 @@ Step-by-step screens for each service are in [the forms guide](../../guides/form
 
 ## If something goes wrong
 
-- The email arrives but the CRM copy doesn't: the visitor still saw "thank you", and the failure is in
-  the site's logs. Check the key and its permissions. See
-  [the forms guide](../../guides/forms-and-crm.md#if-something-goes-wrong).
+- The email arrives but the CRM copy doesn't: the failure is in the site's logs. Check the key and
+  its permissions. See [the forms guide](../../guides/forms-and-crm.md#if-something-goes-wrong).
 - See [If it stops](../if-it-stops.md) and [troubleshooting](../../guides/troubleshooting.md).
 
 **Next:** back to [Optional extras](README.md)

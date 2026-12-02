@@ -172,8 +172,6 @@ The app opens, Cmd+I (Ctrl+I on Windows) opens the chat, and the mode selector s
 - **Windows: `'irm' is not recognized`.** You're in Command Prompt, not PowerShell. Open **Terminal**
   instead; its prompt starts with `PS`.
 - **Claude Code won't start or behaves oddly.** In a terminal, run `claude doctor`.
-- **On Windows.** wp2next works on native Windows; no Linux layer is needed. The Windows setup is in
-  [step 2](2-install-wp2next.md), and the background in the [Windows guide](../guides/windows.md).
 - More fixes: [AI environments](../guides/ai-environments.md) and
   [Troubleshooting](../guides/troubleshooting.md#setup).
 
