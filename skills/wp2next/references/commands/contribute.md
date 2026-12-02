@@ -137,8 +137,10 @@ that isn't yours, stop and fix the merge.
 The commit uses the user's own git identity. Don't add an email or name to the message.
 
 **c. Push and open the PR**, with the repo's template (`$WORK/.github/PULL_REQUEST_TEMPLATE.md`)
-filled in: what changed, status, versions in Evidence, and the scrub-check line ticked. Write the
-body to a file, scrub-check that file too, then:
+filled in: what changed, status, versions in Evidence, the scrub-check line ticked, and the AI tool
+line set to the tool you are running in. Tick "I have read every line of the diff" only after the
+user says they have read it; ask them, and leave it unticked if they haven't (CONTRIBUTING.md,
+"AI-assisted contributions"). Write the body to a file, scrub-check that file too, then:
 
 ```bash
 git -C "$WORK" push -u origin playbook/<slug>

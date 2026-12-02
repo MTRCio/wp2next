@@ -13,6 +13,10 @@
 
 ## Checklist
 
+- [ ] Nothing in a maintainers-only area (legal text, brand and site design, prices and claims,
+      releases and CI; see CONTRIBUTING.md), unless I'm an MTRC maintainer.
+- [ ] I have read every line of the diff, and it says what I meant.
+- [ ] AI tool used, if any: <!-- e.g. Claude desktop app, Codex, Cursor, or "none" -->
 - [ ] No client or site information anywhere in the diff, the commit messages or this description
       (domains, names, project codes, IDs, tag IDs, emails, phone numbers, paths, site copy, screenshots).
 - [ ] `python3 skills/wp2next/scripts/scrub-check.py <changed files> --no-project` passes
