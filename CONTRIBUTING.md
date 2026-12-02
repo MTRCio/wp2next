@@ -155,7 +155,7 @@ what users install and what the website deploys from, so it only moves when a pu
 
 - passed CI (see [Testing](#testing)), and
 - an approving review from an MTRC maintainer. Changes to the paths in
-  [`.github/CODEOWNERS`](.github/CODEOWNERS) need the project lead's review.
+  [`.github/CODEOWNERS`](.github/CODEOWNERS) also ask the project lead for a review.
 
 Maintainers review when they can; there is no fixed response time. A pull request that skips the
 template, mixes unrelated changes or hasn't been tested may be closed with a note on what to fix.

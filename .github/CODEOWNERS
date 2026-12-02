@@ -1,5 +1,5 @@
-# Changes to these paths need the project lead's review before they can merge (see
-# CONTRIBUTING.md, "How changes get in"). Everything else needs one maintainer's review.
+# Pull requests that change these paths ask the project lead for a review (see CONTRIBUTING.md,
+# "How changes get in"). Every pull request needs one maintainer's approval to merge.
 # Most of these areas are maintainers only: outside pull requests that change them are closed
 # with a pointer to open an issue instead.
 
