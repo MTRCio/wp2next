@@ -1,0 +1,145 @@
+.report {
+  container: example-report / inline-size;
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.tag {
+  padding: 0.125rem var(--space-2);
+  border: var(--rule-width) solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table tr {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.table th,
+.table td {
+  padding: 0;
+  text-align: start;
+  vertical-align: top;
+}
+
+.check {
+  font-weight: var(--font-weight-strong);
+  color: var(--color-ink);
+}
+
+.result {
+  color: var(--color-ink);
+}
+
+.status {
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+}
+
+.statusLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.table tr[data-status="open"] .status {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.icon {
+  font-size: 1rem;
+}
+
+@media (width >= 60rem) {
+  .report {
+    padding: var(--space-6);
+  }
+}
+
+/* The table form needs room for three columns: it follows the report's own width, not the
+   viewport's, so beside the checks on wide screens it keeps the stacked rows. */
+@container example-report (width >= 30rem) {
+  .table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .table thead th {
+    padding-block-end: var(--space-3);
+    color: var(--color-ink-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-strong);
+  }
+
+  .table {
+    table-layout: fixed;
+  }
+
+  .table tr {
+    display: table-row;
+    padding: 0;
+    border: 0;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    padding-block: var(--space-4);
+    padding-inline-end: var(--space-4);
+    border-block-start: var(--rule-width) solid var(--color-rule);
+  }
+
+  .table tbody td:last-child {
+    padding-inline-end: 0;
+    white-space: nowrap;
+  }
+
+  .table thead th:first-child {
+    width: 36%;
+  }
+
+  .table thead th:last-child {
+    width: 11.5rem;
+  }
+}

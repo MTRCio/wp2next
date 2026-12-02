@@ -1,0 +1,43 @@
+.section {
+  padding-block: var(--space-8);
+  background: var(--color-bg);
+}
+
+.section[data-tone="muted"] {
+  background: var(--color-bg-muted);
+}
+
+.section[data-space="sm"] {
+  padding-block: var(--space-6);
+}
+
+.section[data-space="lg"] {
+  padding-block: var(--space-9);
+}
+
+.section[data-rule] {
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+@media (width >= 60rem) {
+  .section {
+    padding-block: var(--space-9);
+  }
+
+  .section[data-space="sm"] {
+    padding-block: var(--space-7);
+  }
+
+  .section[data-space="lg"] {
+    padding-block: var(--space-10);
+  }
+}
+
+/* Bleed: the ground and the rule reach the viewport edges without widening the box. */
+.section[data-bleed][data-tone="muted"] {
+  border-image: conic-gradient(var(--color-bg-muted) 0 0) fill 0 / / 0 100vmax;
+}
+
+.section[data-bleed][data-rule] {
+  border-image: linear-gradient(var(--color-rule) 0 0) 1 0 0 0 / var(--rule-width) 0 0 0 / 0 100vmax;
+}

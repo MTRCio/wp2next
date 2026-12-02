@@ -1,0 +1,16 @@
+.wide {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0 0 var(--space-5);
+}
+
+.label {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+/* Side-column components shown at their real width. */
+.narrow {
+  max-width: 16rem;
+}

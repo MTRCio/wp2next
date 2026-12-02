@@ -1,0 +1,223 @@
+/* The banded "Move my site" page. The bands paint edge to edge (Section bleed), so the page clips
+   the overflow; clip, not hidden, so the sticky bars and rails keep working. */
+.page {
+  display: grid;
+  width: 100%;
+  overflow-x: clip;
+}
+
+/* One column on phones. The margin's wrapper steps aside (display: contents) so its sticky bar's
+   box is the whole article and it stays pinned to the end of the page. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nav {
+  display: contents;
+}
+
+.hero,
+.bands {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+
+/* Wide content (tables, code) scrolls inside its own box instead of widening the band. */
+.band,
+.bandBody {
+  min-width: 0;
+}
+
+/* --- hero ----------------------------------------------------------------------------------- */
+
+/* Tighter than a band on phones, so the first action is close to the first screen. */
+.heroBand[data-space] {
+  padding-block: var(--space-5) var(--space-6);
+}
+
+.heroBody {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--measure);
+}
+
+.heroHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+/* The title is Heading at size 1; here only its measure ([data-size] outranks Heading's max-width). */
+.title[data-size] {
+  max-width: 24ch;
+}
+
+/* "Step 3" belongs to the title but reads second: mid gray, same size and weight. */
+.stepNumber {
+  color: var(--color-ink-muted);
+}
+
+/* "Optional": a plain outlined label after the title, never above it. */
+.tag {
+  padding: 0.125rem var(--space-2);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+}
+
+/* The facts strip and the step's status sit together, closer than the rest of the hero. */
+.group {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* --- facts: Time / Cost / You need ------------------------------------------------------------ */
+
+.facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-block: var(--space-3);
+  border-block: var(--rule-width) solid var(--color-rule);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.fact {
+  min-width: 0;
+}
+
+/* Phones: the label leads its value in one run of text. */
+.factLabel {
+  display: inline;
+  margin-inline-end: var(--space-2);
+  font-weight: var(--font-weight-strong);
+  color: var(--color-ink-muted);
+}
+
+.factValue {
+  display: inline;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+/* The value is rendered by DocBody (links, glossary terms, "Not yet confirmed"): fold its wrapper
+   and paragraph into the line, at this strip's size. */
+.factValue > div,
+.factValue p {
+  display: inline;
+  max-width: none;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* --- bands ---------------------------------------------------------------------------------- */
+
+.band[data-space] {
+  padding-block: var(--space-6) var(--space-7);
+}
+
+/* A band's heading clears the sticky header and, on phones, the step bar or contents bar. */
+.bandBody h2 {
+  scroll-margin-top: calc(3rem + var(--space-5));
+}
+
+/* The front page's rhythm (the /start/ index): question, then the answer at lede size. */
+.bandBody[data-answers] h2 + p {
+  max-width: min(56ch, var(--measure));
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.closing[data-space] {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.closingBody {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (width >= 60rem) {
+  .layout[data-nav] {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    grid-template-areas:
+      "hero nav"
+      "bands nav";
+    column-gap: var(--space-8);
+  }
+
+  .layout[data-nav] .hero {
+    grid-area: hero;
+  }
+
+  .layout[data-nav] .bands {
+    grid-area: bands;
+  }
+
+  /* The margin runs the full height, so its sticky list stays beside every band. */
+  .nav {
+    display: block;
+    grid-area: nav;
+    align-self: stretch;
+    min-width: 0;
+    padding-block-start: var(--space-7);
+  }
+
+  .heroBand[data-space] {
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .heroBody {
+    gap: var(--space-5);
+  }
+
+  .band[data-space] {
+    padding-block: var(--space-9);
+  }
+
+  .bandBody h2 {
+    scroll-margin-top: var(--space-6);
+  }
+
+  .closing[data-space] {
+    padding-block: var(--space-7) var(--space-9);
+  }
+
+  /* Three columns: Time is a few words (fit to them, capped); Cost and You need share the rest. */
+  .facts {
+    grid-template-columns: fit-content(12rem) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  /* A long Time gets the whole first row; Cost and You need share the row below. */
+  .facts[data-long] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    row-gap: var(--space-4);
+  }
+
+  .facts[data-long] > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .fact {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+  }
+
+  .factLabel,
+  .factValue {
+    display: block;
+    margin-inline-end: 0;
+  }
+}

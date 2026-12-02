@@ -1,0 +1,70 @@
+/* The slot the field is placed into, right after the article's title. */
+.slot {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.filter {
+  display: grid;
+  /* minmax(0, 1fr): the column never takes the input's intrinsic width (about 20 characters, which at 200% text is wider than a phone). */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 32rem;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.input {
+  /* Capped at the row's width: at 200% text a 14rem basis would be wider than a phone's column. */
+  flex: 1 1 min(14rem, 100%);
+  min-width: 0;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  caret-color: var(--color-ink);
+}
+
+/* The Clear button does this job, in words; the browser's own blue cross would be a second hue. */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.input:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.status {
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* No matches: the line steps up to ink so the empty state reads as an answer, not a caption. */
+.status[data-empty] {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.hint {
+  color: var(--color-ink-muted);
+}

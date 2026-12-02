@@ -1,0 +1,94 @@
+.block {
+  position: relative;
+  display: grid;
+  /* One column that can shrink below its content: the pre scrolls sideways inside it, and the head
+     wraps, so a long label and the Copy button never push the page wider (phones at large text). */
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  border: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding-inline: var(--space-4) var(--space-1);
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.lang {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  margin-block: var(--space-1);
+  padding: 0 var(--space-3);
+  border: var(--rule-width) solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    border-color var(--duration-quick) var(--ease-out);
+}
+
+.button:hover {
+  border-color: var(--color-border);
+  background: var(--color-bg);
+}
+
+.block[data-state="copied"] .button {
+  border-color: var(--color-ink);
+  background: var(--color-bg);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  scrollbar-width: thin;
+}
+
+.pre:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.code {
+  font-size: inherit;
+  color: var(--color-ink);
+  white-space: pre;
+}
+
+.blocked {
+  padding: 0 var(--space-4) var(--space-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,32 @@
+.ownership {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.facts[data-layout] {
+  gap: 0;
+}
+
+.facts[data-layout] > * {
+  padding-block: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.facts[data-layout] > *:last-child {
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.more {
+  /* Small text in a column sized for body text: cap the line itself (about 70 characters). */
+  max-width: 60ch;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+@media (width >= 60rem) {
+  .facts[data-layout] > * {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: baseline;
+  }
+}

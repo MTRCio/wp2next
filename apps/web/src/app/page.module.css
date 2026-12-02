@@ -1,0 +1,40 @@
+.main {
+  display: grid;
+  width: 100%;
+  overflow-x: clip;
+}
+
+.after {
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+
+/* The bands, with "On this page" beside them: a sticky bar above them on phones, a sticky rail in the
+   right margin from 960px (where the reading column leaves the page's right third empty). */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bands {
+  display: grid;
+  min-width: 0;
+}
+
+@media (width >= 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    column-gap: var(--space-8);
+  }
+
+  .bands {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .nav {
+    grid-column: 2;
+    grid-row: 1;
+    margin-block-start: var(--space-10);
+  }
+}

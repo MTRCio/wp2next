@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "web", "runtimeExecutable": "npx", "runtimeArgs": ["--yes", "pnpm@11.10.0", "--filter", "@wp2next/web", "dev"], "port": 3000 }
+  ]
+}

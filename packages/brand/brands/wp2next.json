@@ -1,0 +1,136 @@
+{
+  "$schema": "../brand.schema.json",
+  "slug": "wp2next",
+  "name": "wp2next",
+  "short": "wp2next",
+  "relation": "product",
+  "default": true,
+  "tokenPrefix": "wp2next",
+  "edition": { "version": "0.2", "date": "2026-12-01", "status": "proposed" },
+  "colors": [
+    {
+      "key": "white",
+      "name": "White",
+      "role": "page ground and the main reading surface",
+      "hex": "#ffffff",
+      "rgb": [255, 255, 255],
+      "cmyk": null,
+      "notes": ["Contrast (WCAG 2.x): ink 17.79:1, mid gray 6.55:1, orange 3.30:1 (non-text only)."]
+    },
+    {
+      "key": "gray-50",
+      "name": "Light gray",
+      "role": "quiet ground for alternate sections, side indexes, code and notes",
+      "hex": "#f5f6f7",
+      "rgb": [245, 246, 247],
+      "cmyk": null,
+      "notes": ["Proposed: a neutral near-white with no tint. Contrast: ink 16.44:1, mid gray 6.05:1, orange 3.05:1 (non-text only)."]
+    },
+    {
+      "key": "gray-100",
+      "name": "Rule gray",
+      "role": "thin rules and dividers (decorative, never the only boundary of a control)",
+      "hex": "#dcdfe3",
+      "rgb": [220, 223, 227],
+      "cmyk": null,
+      "notes": ["Contrast with white is 1.34:1 by design: rules separate, they do not carry meaning. Control borders use mid gray (6.55:1)."]
+    },
+    {
+      "key": "gray-600",
+      "name": "Mid gray",
+      "role": "secondary text, hints, captions, control borders",
+      "hex": "#585e66",
+      "rgb": [88, 94, 102],
+      "cmyk": null,
+      "notes": ["Contrast: white 6.55:1, light gray 6.05:1, rule gray 4.90:1. Passes AA for body text on every ground."]
+    },
+    {
+      "key": "ink",
+      "name": "Ink",
+      "role": "text, headings, icons, focus ring, quiet buttons",
+      "hex": "#16181b",
+      "rgb": [22, 24, 27],
+      "cmyk": null,
+      "notes": ["Contrast: white 17.79:1, light gray 16.44:1, orange 5.40:1."]
+    },
+    {
+      "key": "orange",
+      "name": "MTRC orange",
+      "role": "the single signal: the one primary action in a view",
+      "hex": "#ff4f00",
+      "rgb": [255, 79, 0],
+      "cmyk": null,
+      "notes": [
+        "Used once per view, on the primary button only. Never for text, links, icons, borders, focus or decoration.",
+        "Orange on white is 3.30:1, so it is never used as text color at any size. The button's fill reaches 3:1 against white (3.30:1) and light gray (3.05:1) as a non-text boundary.",
+        "Hover lightens it 7% toward white (#ff5b12): ink 5.75:1, white 3.09:1."
+      ]
+    },
+    {
+      "key": "on-orange",
+      "name": "Text on orange",
+      "role": "label and icon color on the orange primary button",
+      "hex": "#16181b",
+      "rgb": [22, 24, 27],
+      "cmyk": null,
+      "notes": [
+        "Measured: ink on orange is 5.40:1, which passes AA for text at every size. White on orange is 3.30:1 and would pass only as large bold text (AA large, 3:1), so it is not used.",
+        "The same hex as ink, recorded separately so the pairing is explicit."
+      ]
+    }
+  ],
+  "type": [
+    {
+      "name": "Public Sans",
+      "role": "every heading and all reading text, hierarchy by size and weight",
+      "license": "open-source",
+      "source": "google-fonts",
+      "fallback": "system-ui, sans-serif",
+      "notes": [
+        "SIL Open Font License 1.1 (USWDS). Variable weight 100-900; the site uses 400, 600 and 700.",
+        "Proposed: chosen for its public-service lineage and plain, open letterforms at reading sizes."
+      ]
+    },
+    {
+      "name": "Source Code Pro",
+      "role": "commands and code only",
+      "license": "open-source",
+      "source": "google-fonts",
+      "fallback": "ui-monospace, monospace",
+      "notes": ["SIL Open Font License 1.1 (Adobe). Variable weight 200-900; the site uses 400 and 600."]
+    }
+  ],
+  "marks": [
+    {
+      "key": "wordmark",
+      "name": "Wordmark",
+      "role": "primary logo",
+      "inks": ["ink", "white"],
+      "use": "Site header and anywhere the name is shown as a logo. Lowercase, set as one word in Public Sans Bold, one color.",
+      "minSize": { "px": 72 },
+      "clearSpace": "the height of the x on every side",
+      "status": "proposed",
+      "notes": [
+        "Proposed: outlined from Public Sans at weight 700 with -0.012em tracking, so the file has no font dependency.",
+        "Never orange: the orange is reserved for the primary action."
+      ]
+    },
+    {
+      "key": "mark",
+      "name": "Mark",
+      "role": "symbol only, favicon",
+      "inks": ["ink", "white"],
+      "use": "Favicon, avatars and small spaces where the wordmark does not fit: the 2 from the wordmark on a square.",
+      "minSize": { "px": 16 },
+      "clearSpace": "a quarter of the square on every side",
+      "status": "proposed",
+      "notes": ["Proposed: the ink version is a white 2 on an ink square; the white version is an ink 2 on a white square, for dark grounds."]
+    }
+  ],
+  "signOff": [
+    { "item": "Typeset wordmark and square mark", "kind": "mark-change", "detail": "Edition 0.2: Public Sans Bold wordmark, outlined; the 2 on a square.", "status": "open" },
+    { "item": "Plain palette with MTRC orange as the single signal", "kind": "color-change", "detail": "White, light gray, rule gray, mid gray, ink; orange once per view with ink text (5.40:1).", "status": "open" },
+    { "item": "Public Sans and Source Code Pro", "kind": "usage-rules", "detail": "One sans for headings and body; a monospace for commands only.", "status": "open" },
+    { "item": "MTRC logo used for attribution only", "kind": "usage-rules", "detail": "logo/mtrc/ holds MTRC's logos (MTRC.io lockup, compact lockup, wordmark, reading mark, and a reading-mark + wordmark lockup composed for wp2next), rendered by <MtrcLogo>. Attribution only; the footer uses the MTRC.io lockup. Its orange dot is MTRC's mark, the one allowed second orange element.", "status": "open" }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/MTRCio/wp2next/blob/main/skills/wp2next/references/brand/brand.schema.json",
+  "title": "wp2next brand source",
+  "description": "One file per brand at packages/brand/brands/{slug}.json. The single source of truth for brand identity values. design-md.mjs validates every file against this schema (it reads this file; keep it next to the script or in packages/brand/).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slug", "name", "tokenPrefix", "edition", "colors", "type", "marks"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "slug": {
+      "description": "URL and file slug. Must equal the file name without .json. Used in /brand/{slug}/ and logo/{slug}-{mark}-{ink}.svg.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 40
+    },
+    "name": { "description": "Full brand name as written.", "type": "string", "minLength": 1 },
+    "short": { "description": "Short name for tight spaces (switcher, tab titles).", "type": "string", "minLength": 1 },
+    "relation": {
+      "description": "How this brand relates to the others in the repo.",
+      "type": "string",
+      "enum": ["primary", "sub-brand", "product", "event", "partner"]
+    },
+    "default": { "description": "true for the brand /brand/ redirects to. At most one brand may set it; without one, the first slug alphabetically is used.", "type": "boolean" },
+    "tokenPrefix": {
+      "description": "Brand inks are repeated in tokens.css as --color-{tokenPrefix}-{color key}. design-md.mjs --check fails when they differ.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 24
+    },
+    "edition": { "$ref": "#/$defs/edition" },
+    "colors": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/color" } },
+    "type": { "type": "array", "items": { "$ref": "#/$defs/typeface" } },
+    "marks": { "type": "array", "items": { "$ref": "#/$defs/mark" } },
+    "retired": { "type": "array", "items": { "$ref": "#/$defs/retired" } },
+    "signOff": { "type": "array", "items": { "$ref": "#/$defs/signOff" } }
+  },
+  "$defs": {
+    "key": { "type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "maxLength": 32 },
+    "notes": {
+      "description": "Plain sentences. Start a note with 'Proposed:' for a rule the authors suggest (not yet approved) or 'Finding:' for a problem found in the supplied files. Record provenance here, e.g. where a value came from.",
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "date", "status"],
+      "properties": {
+        "version": { "description": "The guide's own version (1.0, 1.1, 2.0). The npm package stays 0.0.0.", "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+        "date": { "description": "YYYY-MM-DD of this edition.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "status": {
+          "description": "proposed until every sign-off item is closed; approved once signed off; released once shared externally, used anywhere, or aligned with the live site.",
+          "type": "string",
+          "enum": ["proposed", "approved", "released"]
+        }
+      }
+    },
+    "color": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "role", "hex", "rgb"],
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "description": "What the color is for, e.g. 'primary ink', 'background', 'accent for links'.", "type": "string", "minLength": 1 },
+        "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "rgb": { "description": "Must match hex.", "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "integer", "minimum": 0, "maximum": 255 } },
+        "cmyk": {
+          "description": "Print values from the designer or the spec sheet, 0-100. null = not supplied. Never computed from hex (it depends on the print profile).",
+          "type": ["array", "null"], "minItems": 4, "maxItems": 4, "items": { "type": "number", "minimum": 0, "maximum": 100 }
+        },
+        "pantone": { "type": "string", "minLength": 1 },
+        "notes": { "$ref": "#/$defs/notes" }
+      }
+    },
+    "typeface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "role", "license"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "description": "e.g. 'headings', 'body', 'logo lettering only'.", "type": "string", "minLength": 1 },
+        "license": {
+          "description": "unconfirmed until confirmed in writing. open-source = the license file itself is the confirmation (name it in notes, e.g. SIL OFL 1.1). system = a font every device has.",
+          "type": "string",
+          "enum": ["unconfirmed", "confirmed", "open-source", "system"]
+        },
+        "source": { "type": "string", "enum": ["google-fonts", "adobe-fonts", "self-hosted", "system", "other"] },
+        "fallback": { "description": "CSS fallback stack.", "type": "string" },
+        "notes": { "$ref": "#/$defs/notes" }
+      }
+    },
+    "mark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "role", "inks", "use"],
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "description": "e.g. 'primary logo', 'stacked lockup', 'symbol only', 'favicon'.", "type": "string", "minLength": 1 },
+        "inks": {
+          "description": "Colorways. Each one has packages/brand/logo/{slug}-{mark key}-{ink}.svg.",
+          "type": "array", "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*$", "maxLength": 16 }
+        },
+        "secondLine": { "description": "Descriptor or tagline set under the mark, if any.", "type": "string" },
+        "use": { "description": "When to use this mark.", "type": "string", "minLength": 1 },
+        "minSize": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "px": { "type": "number", "minimum": 1 }, "in": { "type": "number", "minimum": 0 } }
+        },
+        "clearSpace": { "description": "e.g. 'height of the x-height on all sides'.", "type": "string" },
+        "status": { "type": "string", "enum": ["current", "proposed"] },
+        "notes": { "$ref": "#/$defs/notes" }
+      }
+    },
+    "retired": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "reason"],
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "name": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      }
+    },
+    "signOff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "kind", "status"],
+      "properties": {
+        "item": { "description": "Short name, the same words as the row in docs/brand-signoff.md.", "type": "string", "minLength": 1 },
+        "kind": { "description": "Write color-change. colour-change is the older spelling, still accepted so brand files written before the rename validate.", "type": "string", "enum": ["font-license", "mark-change", "mark-retired", "usage-rules", "color-change", "colour-change", "other"] },
+        "detail": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "approved", "declined", "withdrawn"] }
+      }
+    }
+  }
+}

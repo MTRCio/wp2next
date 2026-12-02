@@ -1,0 +1,159 @@
+/* Sticky at the top of every page: white with its bottom rule, flat (no shadow). Its box is exactly
+   --header-height plus the rule, which is --sticky-top, where every other sticky bar and rail pins.
+   z-index 15: above the sticky bars and rails (10) so the open menu covers them, below toggletips (20). */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  border-block-end: var(--rule-width) solid var(--color-rule);
+  background: var(--color-bg);
+}
+
+/* Short viewports (phones on their side), and large text on a phone (under 15rem across, the same
+   threshold as base.css, which also zeroes --sticky-top there): scroll away rather than take a
+   quarter or more of the screen together with the sticky bars below. */
+@media (height < 24em) {
+  .header {
+    position: relative;
+  }
+}
+
+@container page (width < 15rem) {
+  .header {
+    position: relative;
+  }
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 var(--space-5);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  min-height: var(--header-height);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: var(--control-height);
+  border-radius: var(--radius-sm);
+}
+
+.wordmark {
+  width: auto;
+  height: 1.375rem;
+}
+
+.menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+}
+
+.menu:hover {
+  background: var(--color-hover);
+}
+
+/* Phones: the menu drops over the page from under the header's rule, so opening it never changes the
+   header's height (the sticky bars below stay put) and a long list scrolls inside itself. */
+.nav {
+  display: none;
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--rule-width)); /* below the header's own rule, which stays visible */
+  max-height: calc(100dvh - var(--sticky-top));
+  overflow-y: auto;
+  padding-inline: var(--gutter);
+  border-block-end: var(--rule-width) solid var(--color-rule);
+  background: var(--color-bg);
+  overscroll-behavior: contain;
+}
+
+.header[data-open] .nav {
+  display: block;
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0 0 var(--space-4);
+  list-style: none;
+}
+
+.list > li + li {
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding-block: var(--space-2);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.link[aria-current="page"] {
+  font-weight: var(--font-weight-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+@media (width >= 60rem) {
+  .menu {
+    display: none;
+  }
+
+  .nav,
+  .header[data-open] .nav {
+    display: block;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-inline: 0;
+    border: 0;
+    background: none;
+  }
+
+  .list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: 0;
+  }
+
+  .list > li + li {
+    border: 0;
+  }
+
+  .link {
+    min-height: var(--header-height);
+    padding-block: 0;
+    font-size: var(--text-sm);
+  }
+
+  .link[aria-current="page"] {
+    text-underline-offset: 0.5em;
+  }
+}

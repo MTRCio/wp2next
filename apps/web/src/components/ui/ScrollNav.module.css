@@ -1,0 +1,187 @@
+/* Bar form: phones (adaptive) and layout="bar". One line, so the sticky bar never changes height. */
+.nav {
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  /* Bleeds a little into the gutter so the inset focus ring clears the text. */
+  width: calc(100% + var(--space-2) * 2);
+  min-height: 3rem;
+  margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  text-align: start;
+}
+
+.barText {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-snug);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barAction {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-ink-muted);
+  text-underline-offset: 0.2em;
+}
+
+/* Inset: the stuck bar sits at the very top of the viewport, where an outside ring would be cut off. */
+.bar:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+@media (hover: hover) {
+  .bar:hover .barAction {
+    text-decoration-color: var(--color-ink);
+  }
+}
+
+.chevron {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.nav[data-open] .chevron {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: none;
+  gap: var(--space-3);
+  padding-block: var(--space-2) var(--space-5);
+}
+
+.nav[data-open] .panel {
+  display: grid;
+}
+
+.heading {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+}
+
+/* One track: a thin rule down the start edge; the current item draws a 2px ink bar over it. */
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border-inline-start: var(--rule-width) solid var(--color-rule);
+  list-style: none;
+}
+
+/* 44px tall (--control-height) in every form, the desktop rail included: the house target size. */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  margin-inline-start: calc(var(--rule-width) * -1);
+  padding-block: var(--space-1);
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--focus-width) solid transparent;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-table);
+  text-decoration-line: none;
+}
+
+/* Pointer devices only, so the underline doesn't stick on the last-tapped link on touch screens. */
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-ink-muted);
+    text-underline-offset: 0.2em;
+  }
+}
+
+.link[aria-current] {
+  border-inline-start-color: var(--color-ink);
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+/* adaptive, phones: pinned to the top of the viewport once the reader reaches it; the list overlays the page. */
+.nav[data-layout="adaptive"] {
+  position: sticky;
+  top: var(--sticky-top);
+  z-index: 10;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  border-block-end: var(--rule-width) solid var(--color-rule);
+  background: var(--color-bg);
+}
+
+.nav[data-layout="adaptive"] .panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100dvh - var(--sticky-top) - 3rem);
+  overflow-y: auto;
+  padding-inline: var(--gutter);
+  border-block-end: var(--rule-width) solid var(--color-rule);
+  background: var(--color-bg);
+  overscroll-behavior: contain;
+}
+
+/* layout="bar": the phone form in place, for previews. */
+.nav[data-layout="bar"] {
+  padding-inline: var(--space-4);
+  border-block: var(--rule-width) solid var(--color-rule);
+  background: var(--color-bg);
+}
+
+/* layout="rail": the desktop form in place, for previews. */
+.nav[data-layout="rail"] .bar {
+  display: none;
+}
+
+.nav[data-layout="rail"] .panel {
+  display: grid;
+  padding-block: 0;
+}
+
+@media (width >= 60rem) {
+  .nav[data-layout="adaptive"] {
+    top: calc(var(--sticky-top) + var(--space-6));
+    z-index: auto;
+    align-self: start;
+    max-height: calc(100dvh - var(--sticky-top) - var(--space-8));
+    overflow-y: auto;
+    margin-inline: 0;
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    scrollbar-width: thin;
+  }
+
+  .nav[data-layout="adaptive"] .bar {
+    display: none;
+  }
+
+  .nav[data-layout="adaptive"] .panel,
+  .nav[data-layout="adaptive"][data-open] .panel {
+    position: static;
+    display: grid;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+}

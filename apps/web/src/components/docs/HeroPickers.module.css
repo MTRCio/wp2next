@@ -1,0 +1,60 @@
+/* A step hero's pickers: below the opening, divided from it by a rule. Folded: one line and a
+   button. Open: the pickers side by side where they fit, Done under them. */
+.pickers {
+  display: grid;
+  padding-block-start: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.summaryText {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.choice {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.panel {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5) var(--space-7);
+  width: 100%;
+}
+
+.set > * {
+  flex: 1 1 auto;
+}
+
+/* Not known yet: phones get the one line, wider screens the pickers in full. */
+.pickers[data-state="unset"] .panel {
+  display: none;
+}
+
+@media (width >= 60rem) {
+  .pickers[data-state="unset"] .summary {
+    display: none;
+  }
+
+  .pickers[data-state="unset"] .panel {
+    display: grid;
+  }
+}

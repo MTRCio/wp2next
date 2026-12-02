@@ -1,0 +1,66 @@
+/* The bare variant has no look of its own (its component styles the link), so every rule below is
+   scoped away from it; :where() keeps the specificity of a single class. */
+.link:where(:not([data-variant="bare"])) {
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-ink-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: var(--radius-sm);
+}
+
+.link:where(:not([data-variant="bare"])):hover {
+  text-decoration-color: var(--color-ink);
+  text-decoration-thickness: 2px;
+}
+
+.icon {
+  margin-inline-start: 0.25em;
+  font-size: 0.85em;
+}
+
+.link[data-variant="quiet"] {
+  color: inherit;
+  text-decoration-color: transparent;
+}
+
+.link[data-variant="quiet"]:hover {
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 1px;
+}
+
+.link[data-variant="chevron"] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: var(--font-weight-strong);
+}
+
+.link[data-variant="chevron"] .icon {
+  margin: 0;
+  transition: transform var(--duration-quick) var(--ease-out);
+}
+
+/* A small nudge toward where the link goes; none under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .link[data-variant="chevron"]:hover .icon {
+    transform: translateX(2px);
+  }
+}
+
+.link:where(:not([data-variant="bare"]))[aria-current="page"] {
+  text-decoration-color: var(--color-ink);
+  text-decoration-thickness: 2px;
+}
+
+/* A link on a line of its own: on phones, padding grows the tap area (and its box) to the 44px
+   target and an equal negative margin gives the space back, so the line and its neighbors don't
+   move and the desktop look is unchanged. */
+@media (width < 60rem) {
+  .link[data-standalone] {
+    display: inline-flex;
+    align-items: center;
+    padding-block: max(0px, calc((var(--control-height) - 1lh) / 2));
+    margin-block: min(0px, calc((1lh - var(--control-height)) / 2));
+  }
+}

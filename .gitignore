@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.vercel/
+# pnpm-lock.yaml is the only lockfile
+package-lock.json
+yarn.lock
+bun.lock
+bun.lockb
+# Local design-tool working files
+.impeccable/
+**/.impeccable/

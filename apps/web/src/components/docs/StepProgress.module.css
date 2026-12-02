@@ -1,0 +1,95 @@
+/* "I've finished step N": a full-width checkbox row at the end of a step page. */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  padding: var(--space-4);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  cursor: pointer;
+  transition: background-color var(--duration-quick) var(--ease-out);
+  /* Clears the step bar on phones when "Tick it at the end of the page" jumps here. */
+  scroll-margin-top: calc(3rem + var(--space-5));
+}
+
+.check:hover {
+  background: var(--color-hover);
+}
+
+.check[data-state="checked"] {
+  border-color: var(--color-ink);
+  background: var(--color-bg-muted);
+}
+
+.check:has(.input:focus-visible) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--color-ink);
+  cursor: pointer;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.checkText {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.checkLabel {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+}
+
+.checkHint {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.summary[data-state="complete"] .count {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+/* A step's finished state at the top of its page: a mark and words, never color alone. */
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.statusMark {
+  flex: none;
+  /* Center the 1.375rem mark on the first line of 16px text. */
+  margin-block-start: -0.0625rem;
+}
+
+.statusWord {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}

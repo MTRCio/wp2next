@@ -1,0 +1,54 @@
+/* The legal pages: the banded template's hero, then the whole text in one white band. */
+
+/* "Effective date": a quiet line under the title, before the summary. */
+.effective {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+/* The plain-language summary leads the page: ink on the light gray ground, a calm 6px container
+   (a note, not a pull quote). DocBody's blockquote look is not used: the pipeline's blockquote is
+   unwrapped into this box. */
+.summary {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-muted);
+  color: var(--color-ink);
+}
+
+.band[data-space] {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.text {
+  min-width: 0;
+}
+
+/* A section heading clears the sticky header and, on phones, the "On this page" bar. */
+.text h2 {
+  scroll-margin-top: calc(3rem + var(--space-5));
+}
+
+@media (width >= 60rem) {
+  .summary {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .band[data-space] {
+    padding-block: var(--space-7) var(--space-9);
+  }
+
+  /* From 960px the rule under the hero stops at the text column: "On this page" runs down the
+     margin beside it, and a full-bleed line would cut across that list. Both grounds are white, so
+     nothing else has to reach the edges. One attribute more than Section's bleed rule, so this
+     wins whatever order the build puts the two files in. The longhand on purpose: Lightning CSS
+     prints the shorthand `border-image: none` as an empty declaration, which the browser drops. */
+  .band[data-bleed][data-rule][data-tone] {
+    border-image-source: none;
+  }
+
+  .text h2 {
+    scroll-margin-top: var(--space-6);
+  }
+}

@@ -1,0 +1,54 @@
+/* The band is Section with bleed: its ground and rule reach the viewport edges (main clips the overflow). */
+
+/* Tight inside the band, so the band edge is the strongest break on the page. */
+.body {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.answer {
+  /* Wide enough that most answers wrap to two lines, never wider than the reading measure. */
+  max-width: min(56ch, var(--measure));
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-body);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.answer strong {
+  font-weight: var(--font-weight-strong);
+}
+
+.lede {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  color: var(--color-ink);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+}
+
+.lede[data-support] {
+  /* Never wider than the answer above it: the answer stays the widest line in the band head. */
+  max-width: 48ch;
+  color: var(--color-ink-muted);
+  text-wrap: balance;
+}
+
+.body > * {
+  max-width: var(--measure);
+}
+
+/* A wide band's detail uses the band's full width once it is wide enough for two columns (the same
+   75rem as the two-column detail inside it); the head keeps the reading measure. */
+@media (width >= 75rem) {
+  .body[data-wide] > :not(.head) {
+    max-width: none;
+  }
+}

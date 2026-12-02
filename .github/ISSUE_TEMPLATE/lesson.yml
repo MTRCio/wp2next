@@ -1,0 +1,83 @@
+name: Lesson learned (playbook material)
+description: Something specific to a page builder or theme type that the next migration should know.
+title: "[lesson] "
+labels: ["lesson"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Lessons become playbooks in `skills/wp2next/references/playbooks/`. The sections below match the playbook
+        template (`_template.md`). For a complete playbook, `wp2next contribute` opens a pull request for you instead.
+
+        **This issue is public.** Write it so nobody could tell which site it came from: no domain or URLs, names,
+        project code, IDs, tag IDs, emails, phone numbers, paths, site copy or screenshots, keys or tokens.
+        Use placeholders such as `{DOMAIN}`, `{LOCAL_SLUG}`, `{code}` and `GTM-XXXXXXX`. `wp2next feedback lesson`
+        drafts this for you and runs the scrub check.
+  - type: dropdown
+    id: builder
+    attributes:
+      label: Builder or theme type
+      options:
+        - Gutenberg (block editor)
+        - Block theme / REST-only export
+        - PHP template theme
+        - Elementor
+        - Divi
+        - WPBakery
+        - Beaver Builder
+        - Bricks
+        - Oxygen
+        - Avada
+        - other (name it below)
+    validations:
+      required: true
+  - type: input
+    id: builder-other
+    attributes:
+      label: Other builder or theme type
+      description: Only if you picked "other". A product name (e.g. a page-builder plugin), not a custom theme's name.
+  - type: textarea
+    id: detect
+    attributes:
+      label: Detect
+      description: How to tell a site uses it. Plugin or theme slugs, post meta keys, shortcodes or block comments, body or markup classes, generated asset paths.
+  - type: textarea
+    id: where
+    attributes:
+      label: Where content lives
+      description: Page body, header/footer and global parts, styles, reusable parts.
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Export and conversion recipe
+      description: Steps and commands that worked; which wp2next files you copied and what you changed.
+  - type: textarea
+    id: parity
+    attributes:
+      label: Parity traps
+      description: Symptom → cause → fix, one per line.
+  - type: textarea
+    id: gotchas
+    attributes:
+      label: Gotchas
+      description: Anything else that cost time. Symptom → cause → fix.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (versions, commands)
+      description: Builder, theme, WordPress, PHP, wp2next and Next.js versions; page counts by kind; read-only commands that confirmed it.
+    validations:
+      required: true
+  - type: input
+    id: contributed-by
+    attributes:
+      label: Contributed by (optional)
+      description: Your public handle, if you want credit. Never the client.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: Nothing here identifies a client or site, and there are no keys, tokens or passwords.
+          required: true
+        - label: I marked anything I did not check myself as UNVERIFIED.

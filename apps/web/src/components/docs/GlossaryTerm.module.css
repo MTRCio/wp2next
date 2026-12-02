@@ -1,0 +1,12 @@
+/*
+ * Only the term's last word and the punctuation after it stay on one line ("Terminal.)"): the
+ * wrapper does not wrap, but the term inside it does, so a multi-word term can still break between
+ * its words. Enlarged text (200%) on a phone then never pushes the line off screen (WCAG 1.4.4).
+ */
+.keep {
+  white-space: nowrap;
+}
+
+.keep > * {
+  white-space: normal;
+}

@@ -1,0 +1,116 @@
+/*
+ * Site tokens. Tailwind v4 is only the token engine here (@theme static emits every token as a
+ * custom property on :root); no utility classes are generated or used.
+ *
+ * Brand inks are repeated from packages/brand/brands/wp2next.json as --color-wp2next-<key>.
+ * `pnpm lint` (design-md.mjs --check) fails when they drift from the JSON: change the JSON first,
+ * run `pnpm brand`, then the token here.
+ *
+ * Light theme only. Contrast ratios are recorded in the brand JSON notes.
+ */
+@theme static {
+  --*: initial;
+
+  /* Brand inks: packages/brand/brands/wp2next.json */
+  --color-wp2next-white: #ffffff; /* → white */
+  --color-wp2next-gray-50: #f5f6f7; /* → gray-50 (light gray) */
+  --color-wp2next-gray-100: #dcdfe3; /* → gray-100 (rule gray) */
+  --color-wp2next-gray-600: #585e66; /* → gray-600 (mid gray): 6.55:1 on white, 6.05:1 on light gray */
+  --color-wp2next-ink: #16181b; /* → ink: 17.79:1 on white */
+  --color-wp2next-orange: #ff4f00; /* → orange: the single signal, once per view, never text */
+  --color-wp2next-on-orange: #16181b; /* → on-orange: 5.40:1 on orange */
+
+  /* Roles: what components use. */
+  --color-bg: var(--color-wp2next-white);
+  --color-bg-muted: var(--color-wp2next-gray-50);
+  --color-ink: var(--color-wp2next-ink);
+  --color-ink-muted: var(--color-wp2next-gray-600); /* secondary text, hints, captions */
+  --color-rule: var(--color-wp2next-gray-100); /* decorative dividers only */
+  --color-border: var(--color-wp2next-gray-600); /* control boundaries: 6.55:1, meets 3:1 non-text */
+  --color-hover: var(--color-wp2next-gray-50); /* quiet hover wash on white */
+  --color-hover-muted: color-mix(in srgb, var(--color-wp2next-ink) 6%, var(--color-wp2next-gray-50)); /* hover wash on light gray */
+  --color-signal: var(--color-wp2next-orange);
+  --color-signal-hover: color-mix(in srgb, var(--color-wp2next-orange) 93%, var(--color-wp2next-white)); /* #ff5b12: ink 5.75:1 */
+  --color-on-signal: var(--color-wp2next-on-orange);
+  --color-focus: var(--color-wp2next-ink); /* never orange: that would be a second signal */
+  --color-selection: color-mix(in srgb, var(--color-wp2next-ink) 18%, var(--color-wp2next-white)); /* #d5d5d6: ink 11.6:1 */
+  --color-on-ink: var(--color-wp2next-white);
+  --color-scrollbar: color-mix(in srgb, var(--color-wp2next-ink) 32%, var(--color-wp2next-white));
+
+  /* Type. Font files come from next/font (src/app/fonts.ts), which sets the --font-*-face vars. */
+  --font-sans: var(--font-public-sans-face), "Public Sans", system-ui, sans-serif;
+  --font-mono: var(--font-source-code-pro-face), "Source Code Pro", ui-monospace, monospace;
+
+  --text-xs: 0.875rem; /* 14px: smallest text on the site (labels, counts) */
+  --text-sm: 1rem; /* 16px: hints, captions, dense tables */
+  --text-base: 1.125rem; /* 18px: reading text */
+  --text-lg: 1.3125rem; /* 21px: lede, large buttons */
+  --text-xl: 1.5rem; /* 24px: h3 */
+  --text-2xl: clamp(1.75rem, 1.55rem + 0.9vw, 2.125rem); /* 28-34px: h2 */
+  --text-3xl: clamp(2.125rem, 1.75rem + 1.6vw, 2.75rem); /* 34-44px: h1 */
+  --text-display: clamp(2.375rem, 1.7rem + 2.9vw, 3.75rem); /* 38-60px: the front page's one sentence */
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-table: 1.5; /* 24px pitch at 16px, so stacked glossary terms keep 24px targets (WCAG 2.5.8) */
+  --leading-body: 1.6;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+
+  --font-weight-body: 400;
+  --font-weight-strong: 600;
+  --font-weight-heading: 700;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --shadow-popover: 0 2px 4px rgb(22 24 27 / 0.06), 0 8px 24px -6px rgb(22 24 27 / 0.18);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-desktop: 60rem; /* 960px: the one desktop step in every module */
+}
+
+:root {
+  /* Spacing: a 4px base, named by step. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+
+  --gutter: 1rem;
+  --measure: 68ch;
+  --page-max: 72rem;
+  --header-height: 4rem; /* the header bar's height, rem-based so it grows with text size */
+  /* Where every other sticky thing pins: just below the sticky header and its 1px bottom rule. */
+  --sticky-top: calc(var(--header-height) + var(--rule-width));
+
+  --rule-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --control-height: 2.75rem; /* 44px target size */
+
+  --duration-quick: 120ms;
+  --duration-base: 200ms;
+}
+
+@media (width >= 60rem) {
+  :root {
+    --gutter: 2.5rem;
+    --header-height: 4.5rem;
+  }
+}
+
+/* Short viewports (phones on their side): the header scrolls away so it never eats the screen. */
+@media (height < 24em) {
+  :root {
+    --sticky-top: 0px;
+  }
+}

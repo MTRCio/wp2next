@@ -1,0 +1,168 @@
+.footer {
+  margin-block-start: auto;
+  border-block-start: var(--rule-width) solid var(--color-rule);
+  background: var(--color-bg-muted);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-6);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-7) var(--gutter) var(--space-8);
+}
+
+.top {
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* --- credit ---------------------------------------------------------------------------------- */
+
+/*
+ * "An open-source project by" and the MTRC.io lockup sit on one baseline. Both are inline in one
+ * line box: an image's baseline is its bottom edge, and the lockup's wordmark stands on y=52.80 of
+ * its 53.59 viewBox, so only the round C's overshoot (0.80 units) hangs below the bottom. The drop
+ * moves the artwork down by that overshoot, putting the wordmark's own baseline on the text's.
+ */
+.credit {
+  --logo-height: 1.25rem; /* MtrcLogo md */
+  --logo-baseline-drop: calc(var(--logo-height) * 0.7966 / 53.5933);
+}
+
+/* Under 22rem (352px) the 20px lockup no longer fits beside the text and would drop to a line of
+   its own; at MtrcLogo's sm height (16px) the credit stays one line, on one baseline, to 320px. */
+@media (width < 22rem) {
+  .credit {
+    --logo-height: 1rem; /* MtrcLogo sm */
+  }
+}
+
+/* The link is a 44px target (--control-height) around a 20px logo; the padding that makes the
+   target is given back as negative margin, so the credit line keeps its text height. */
+.mtrc {
+  display: inline-block;
+  padding-block: calc((var(--control-height) - var(--logo-height)) / 2);
+  padding-inline: var(--space-1);
+  margin-block: calc((var(--control-height) - var(--logo-height)) / -2);
+  margin-inline: calc(var(--space-1) * -1);
+  border-radius: var(--radius-sm);
+  vertical-align: baseline;
+}
+
+/* Scoped under .mtrc so it outranks MtrcLogo's own `.logo { display: block }`: the two single
+   classes tie, and the build's CSS order (not the dev server's) would let MtrcLogo's win, leaving
+   a block image whose vertical-align does nothing. */
+.mtrc .logo {
+  display: inline-block;
+  height: var(--logo-height);
+  vertical-align: calc(var(--logo-baseline-drop) * -1);
+}
+
+/* --- columns ---------------------------------------------------------------------------------- */
+
+.columns {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.heading[data-size] {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+/* Links are ink (Link's quiet variant inherits the color) against the footer's mid-gray text. */
+.links {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  color: var(--color-ink);
+  list-style: none;
+}
+
+/* Phones: each link is a 44px-tall row; the rows sit flush, the height is the spacing. */
+@media (width < 60rem) {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+  }
+}
+
+/* --- license and trademark ------------------------------------------------------------------- */
+
+.fine {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  padding-block-start: var(--space-5);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+@media (width >= 60rem) {
+  .inner {
+    gap: var(--space-7);
+  }
+
+  /* The credit on the left; the three columns share the rest, each as wide as its longest link. */
+  .top {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-8);
+  }
+
+  .columns {
+    grid-template-columns: repeat(3, max-content);
+    gap: var(--space-8);
+  }
+
+  .links {
+    gap: var(--space-2);
+  }
+
+  .fine {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-8);
+  }
+}
+
+/* The Global Privacy Control line (only when the browser sends it): full width, above the two. */
+.gpc {
+  grid-column: 1 / -1;
+  color: var(--color-ink);
+}
+
+/* --- Cookie settings ------------------------------------------------------------------------ */
+
+/* A quiet Button dressed as the column's links: no padding, footer text size, underline only on
+   hover. Two classes plus the attribute outrank Button's own [data-variant="quiet"] rules. */
+.links .settings[data-variant] {
+  padding: 0;
+  border: 0; /* Button's transparent 1px border would set the label 1px right of the links above */
+  font-size: inherit;
+  line-height: inherit;
+  text-align: start;
+  text-decoration-color: transparent;
+}
+
+.links .settings[data-variant]:hover {
+  text-decoration-color: currentcolor;
+  text-decoration-thickness: 1px;
+}
+
+@media (width < 60rem) {
+  .links .settings[data-variant] {
+    min-height: var(--control-height);
+  }
+}

@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Keep the build from ever loading analytics, whatever the environment.
+      NEXT_PUBLIC_DISABLE_ANALYTICS: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      # Version comes from packageManager in package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint (en-US spelling, ESLint, style and DESIGN.md checks)
+        run: pnpm lint
+
+      - name: Typecheck the website
+        run: pnpm --filter ./apps/web typecheck
+
+      - name: Build the website
+        run: pnpm --filter ./apps/web build
+
+      - name: Skill script self-test
+        run: python3 skills/wp2next/scripts/selftest.py
+
+      - name: Scrub check (no private details in the repo)
+        run: python3 skills/wp2next/scripts/scrub-check.py .

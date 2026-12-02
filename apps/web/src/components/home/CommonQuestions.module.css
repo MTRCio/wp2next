@@ -1,0 +1,40 @@
+.questions {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.item:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.item:last-child {
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.a {
+  line-height: var(--leading-body);
+}
+
+.more {
+  justify-self: start;
+  font-size: var(--text-sm);
+}
+
+.all {
+  justify-self: start;
+}

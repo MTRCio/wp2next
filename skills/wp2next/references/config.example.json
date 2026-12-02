@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "profile": {
+    "role": "agency",
+    "orgName": "Example Studio",
+    "defaultDisplaySuffix": ""
+  },
+  "paths": {
+    "reposDir": "~/Sites",
+    "localSitesDir": "~/Local Sites"
+  },
+  "naming": {
+    "repo": "{code}-site",
+    "vercelProject": "{code}-web",
+    "sanityProject": "{code}",
+    "studioHost": "{code}"
+  },
+  "github": {
+    "ownerType": "org",
+    "owner": "example-studio",
+    "visibility": "private"
+  },
+  "vercel": {
+    "team": "example-studio",
+    "plan": "pro"
+  },
+  "sanity": {
+    "org": "",
+    "plan": "free"
+  },
+  "ownership": "client-owned",
+  "secrets": {
+    "backend": "1password",
+    "account": "my.1password.com",
+    "namespace": "wp2next/{code}"
+  },
+  "forms": {
+    "destinations": [
+      "resend"
+    ],
+    "monday": {
+      "defaultCountry": "US"
+    }
+  },
+  "tracking": {
+    "analytics": "ga4",
+    "tagManager": "gtm",
+    "searchConsole": {
+      "google": true,
+      "bing": true
+    },
+    "defaultExtraTags": [
+      "google-ads"
+    ],
+    "consent": "us-only",
+    "cmp": {
+      "provider": "",
+      "id": "",
+      "googleCertified": false,
+      "detectedFromWp": ""
+    }
+  },
+  "parity": {
+    "defaultMode": "pixel"
+  },
+  "quality": {
+    "wcag": "2.2-AA",
+    "useImpeccable": true
+  },
+  "agent": {
+    "primary": "claude-code"
+  },
+  "companions": {
+    "installed": [],
+    "autoOffer": true
+  },
+  "install": {
+    "method": "unknown"
+  },
+  "routes": {
+    "brand": "auto",
+    "components": "auto"
+  },
+  "brand": {
+    "guide": true
+  },
+  "seo": {
+    "aiCrawlers": "undecided",
+    "llmsTxt": false,
+    "indexNow": false
+  },
+  "report": {
+    "endpoint": ""
+  }
+}

@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/MTRCio/wp2next/blob/main/docs/guides/troubleshooting.md
+    about: Common problems and fixes, in plain language. Check here first.
+  - name: Move my site (step by step)
+    url: https://github.com/MTRCio/wp2next/blob/main/docs/start/README.md
+    about: Install wp2next and move your first WordPress site, in plain language.
+  - name: Quick start (for people who run migrations)
+    url: https://github.com/MTRCio/wp2next/blob/main/docs/guides/quick-start.md
+    about: The short path for freelancers, agencies and developers.
+  - name: Report a security problem
+    url: https://github.com/MTRCio/wp2next/blob/main/SECURITY.md
+    about: Please don't open a public issue. Report it privately as SECURITY.md describes.

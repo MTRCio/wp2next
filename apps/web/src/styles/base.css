@@ -1,0 +1,215 @@
+/*
+ * Base: a small reset plus the browser surfaces (selection, caret, focus, scrollbars, underlines,
+ * numerals). Element defaults only; components style themselves in their CSS Modules.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--color-scrollbar) var(--color-bg-muted);
+  scroll-padding-top: calc(var(--sticky-top) + var(--space-4));
+  accent-color: var(--color-ink);
+  caret-color: var(--color-ink);
+  -webkit-tap-highlight-color: var(--color-selection);
+}
+
+/* Pages with a ScrollNav: clear the sticky header only; the jump targets carry their own top space (the
+   bands' padding clears the 3rem phone bar). No more than the header: any extra and Chrome treats the
+   focused sticky bar, pinned right below the header, as obscured and scrolls the page when its list opens. */
+html:has([data-scroll-nav]) {
+  scroll-padding-top: var(--sticky-top);
+}
+
+/* The analytics bar is open (ConsentBanner sets the attribute and measures --consent-bar-height):
+   focus and jump targets stop above it, and the body's bottom padding lets the footer's last line
+   scroll out from under it. WCAG 2.2 2.4.11, Focus Not Obscured. */
+html[data-consent-bar] {
+  scroll-padding-bottom: calc(var(--consent-bar-height, 0px) + var(--space-4));
+}
+
+html[data-consent-bar] body {
+  padding-bottom: var(--consent-bar-height, 0px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-body);
+  line-height: var(--leading-body);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* The page's width as a query container, so components can react to how wide the screen is in
+     rem: rem in a container query follows the page's text size (a phone with text at 150 to 200%),
+     which a media query's em, fixed to the browser's default, does not. */
+  container: page / inline-size;
+}
+
+/* Large text on a phone (fewer than 15rem across: 390px at about 170% text and up): the sticky header
+   plus a sticky bar would cover a quarter of the screen. The header scrolls away and the bars pin to
+   the very top instead (descendants pick up the zero --sticky-top). */
+@container page (width < 15rem) {
+  body > * {
+    --sticky-top: 0px;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+strong,
+b {
+  font-weight: var(--font-weight-strong);
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-ink-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+}
+
+a:hover {
+  text-decoration-color: var(--color-ink);
+  text-decoration-thickness: 2px;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+data,
+time,
+output {
+  font-variant-numeric: tabular-nums;
+}
+
+hr {
+  border: 0;
+  border-top: var(--rule-width) solid var(--color-rule);
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-selection);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar);
+  border: 3px solid var(--color-bg-muted);
+  border-radius: 6px;
+}
+
+::placeholder {
+  color: var(--color-ink-muted);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

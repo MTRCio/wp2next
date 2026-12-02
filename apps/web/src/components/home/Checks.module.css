@@ -1,0 +1,50 @@
+.checks {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-6);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.item:first-child {
+  padding-block-start: 0;
+  border-block-start: 0;
+}
+
+.text {
+  color: var(--color-ink-muted);
+  line-height: var(--leading-body);
+}
+
+.link {
+  justify-self: start;
+  margin-block-start: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+/* From 75rem the band is about 50rem wide: the claims keep a readable column and the example sits
+   beside them, pinned below the header while the claims scroll past, so each claim can be read
+   against what its report looks like. The example drops to its stacked rows at this width. */
+@media (width >= 75rem) {
+  .checks {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+    column-gap: var(--space-7);
+    align-items: start;
+  }
+
+  .example {
+    position: sticky;
+    top: calc(var(--sticky-top) + var(--space-6));
+  }
+}

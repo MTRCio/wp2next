@@ -1,0 +1,40 @@
+name: Idea
+description: Suggest a feature or a change to how wp2next works.
+title: "[idea] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Describe the idea in general terms; don't include anything about a client or site
+        (domain, names, IDs, emails, phone numbers, paths, keys). You can also run `wp2next feedback idea` in your AI tool.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What is hard, slow or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you'd like
+      description: How it could work. Sub-command names, config keys or file names help.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: input
+    id: area
+    attributes:
+      label: Sub-command or area
+      placeholder: migrate phase 9, tracking, docs, a new builder playbook, ...
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: There is no client or site information in this issue.
+          required: true

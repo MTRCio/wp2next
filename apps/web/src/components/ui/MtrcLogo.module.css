@@ -1,0 +1,18 @@
+.logo {
+  display: block;
+  width: auto;
+  height: 1.25rem;
+}
+
+.logo[data-size="sm"] {
+  height: 1rem;
+}
+
+.logo[data-size="lg"] {
+  height: 2rem;
+}
+
+/* The reading mark is nearly square: give it a little more height so it reads at the same weight. */
+.logo[data-variant="reading-mark"][data-size="md"] {
+  height: 1.5rem;
+}

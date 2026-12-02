@@ -1,0 +1,235 @@
+/*
+ * Rendered Markdown. The elements come from the docs pipeline without classes, so they are styled
+ * here by element under the one .body class. Flow: tight inside a group, more space above a heading
+ * than below it.
+ */
+.body {
+  --flow: var(--space-4);
+  --flow-heading: var(--space-8);
+  display: flow-root;
+  min-width: 0;
+  max-width: var(--measure);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  overflow-wrap: break-word;
+}
+
+.body[data-density="dense"] {
+  --flow: var(--space-4);
+  --flow-heading: var(--space-7);
+}
+
+.body > * + * {
+  margin-block-start: var(--flow);
+}
+
+.body > :first-child {
+  margin-block-start: 0;
+}
+
+/* --- headings ------------------------------------------------------------------------------- */
+
+.body h2 {
+  margin-block-start: var(--flow-heading);
+  font-size: var(--text-2xl);
+  letter-spacing: var(--tracking-tight);
+  scroll-margin-top: var(--space-8);
+}
+
+.body h3 {
+  margin-block-start: var(--space-6);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+  scroll-margin-top: var(--space-8);
+}
+
+.body h4 {
+  margin-block-start: var(--space-5);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+  scroll-margin-top: var(--space-8);
+}
+
+.body h2 + *,
+.body h3 + *,
+.body h4 + * {
+  margin-block-start: var(--space-3);
+}
+
+.body[data-density="dense"] h2 {
+  font-size: var(--text-xl);
+}
+
+.body[data-density="dense"] h3 {
+  font-size: var(--text-lg);
+}
+
+.headingLink {
+  color: inherit;
+  text-decoration-line: none;
+}
+
+.headingLink:hover {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--color-ink);
+}
+
+/* --- lists ---------------------------------------------------------------------------------- */
+
+.body ul,
+.body ol {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-5);
+}
+
+/* Grid items: let wide code blocks and tables scroll inside the item instead of widening it. */
+.body li {
+  min-width: 0;
+  padding-inline-start: var(--space-1);
+}
+
+.body li > ul,
+.body li > ol {
+  margin-block-start: var(--space-3);
+}
+
+.body li > * + * {
+  margin-block-start: var(--space-3);
+}
+
+.body ul > li::marker {
+  color: var(--color-ink-muted);
+}
+
+/* Numbered actions: the number is the first thing the eye finds. */
+.body ol {
+  padding-inline-start: var(--space-6);
+}
+
+.body ol > li::marker {
+  font-weight: var(--font-weight-heading);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+.body[data-density="calm"] > ol {
+  gap: var(--space-5);
+}
+
+/* --- inline --------------------------------------------------------------------------------- */
+
+.body strong {
+  font-weight: var(--font-weight-strong);
+}
+
+.body :not(pre) > code {
+  padding: 0.1em 0.3em;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+  box-shadow: inset 0 0 0 var(--rule-width) var(--color-rule);
+  color: var(--color-ink);
+  /* Slightly under the text around it, never under the 14px floor. */
+  font-size: max(0.875em, var(--text-xs));
+  overflow-wrap: anywhere;
+}
+
+.body blockquote {
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--rule-width) solid var(--color-border);
+  color: var(--color-ink-muted);
+}
+
+.body hr {
+  margin-block: var(--space-6);
+  border: 0;
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.body img {
+  border: var(--rule-width) solid var(--color-rule);
+}
+
+/* --- a step page's opening ------------------------------------------------------------------ */
+
+.body[data-part="intro"] > p:first-child {
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+/* --- glossary: one entry per H2, separated by a thin rule ----------------------------------- */
+
+.body[data-part="glossary"] h2 {
+  margin-block-start: var(--space-7);
+  padding-block-start: var(--space-5);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+  font-size: var(--text-xl);
+}
+
+.body[data-part="glossary"] h2:target {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+/* --- expanders: <details> in the Markdown (pipeline.ts), closed until the reader opens one ---- */
+
+.details {
+  border-block: var(--rule-width) solid var(--color-rule);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding-block: var(--space-2);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary:hover {
+  background: var(--color-hover);
+}
+
+.summary:focus-visible {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+.summaryIcon {
+  color: var(--color-ink-muted);
+  transform: rotate(-90deg);
+  transition: transform var(--duration-quick) var(--ease-out);
+}
+
+.details[open] > .summary .summaryIcon {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summaryIcon {
+    transition: none;
+  }
+}
+
+/* The expander's content flows like the page body around it. */
+.detailsBody {
+  padding-block: var(--space-2) var(--space-5);
+}
+
+.detailsBody > * + * {
+  margin-block-start: var(--flow);
+}
+
+.detailsBody > h3 {
+  margin-block-start: var(--space-6);
+}

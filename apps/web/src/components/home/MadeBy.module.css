@@ -1,0 +1,8 @@
+.madeBy {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.link {
+  justify-self: start;
+}

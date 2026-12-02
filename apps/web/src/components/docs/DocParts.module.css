@@ -1,0 +1,70 @@
+/* A step's Time / Cost / You need, under its opening paragraph. */
+.facts {
+  padding-block-start: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+/* Each pair starts at the top of its column, however long its neighbors run. */
+.facts > * {
+  align-content: start;
+}
+
+.meta {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.metaLine {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.metaLabel {
+  font-weight: var(--font-weight-strong);
+  color: var(--color-ink-muted);
+}
+
+.metaValue {
+  margin: 0;
+}
+
+/* "Not yet confirmed": a fact no vendor page confirmed (the docs' UNVERIFIED marker). A quiet
+   outlined label in the line of text; words, not color, carry it. */
+.unconfirmed {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+@media (width >= 60rem) {
+  .facts[data-layout] {
+    /* Time is a few words (capped, so it never starves the others); Cost and You need carry
+       sentences, so they share the rest. */
+    grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-5);
+  }
+
+  /* A longer Time gets the whole first row; Cost and You need share the row below. */
+  .facts[data-layout].long {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .facts[data-layout].long > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .metaLine {
+    grid-template-columns: 7rem 1fr;
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+}

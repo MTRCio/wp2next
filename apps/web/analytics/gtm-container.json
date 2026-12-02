@@ -1,0 +1,217 @@
+{
+  "exportFormatVersion": 2,
+  "exportTime": "2026-01-01 00:00:00",
+  "containerVersion": {
+    "path": "accounts/0/containers/0/versions/0",
+    "accountId": "0",
+    "containerId": "0",
+    "containerVersionId": "0",
+    "container": {
+      "accountId": "0",
+      "containerId": "0",
+      "name": "wp2next.mtrc.io",
+      "publicId": "GTM-NFXLGCRL",
+      "usageContext": [
+        "WEB"
+      ]
+    },
+    "tag": [
+      {"accountId": "0", "containerId": "0", "tagId": "1", "name": "GA4 - Google Tag", "type": "googtag", "parameter": [{"type": "TEMPLATE", "key": "tagId", "value": "G-3VM8YNX50P"}, {"type": "LIST", "key": "configSettingsTable", "list": [{"type": "MAP", "map": [{"type": "TEMPLATE", "key": "parameter", "value": "cookie_domain"}, {"type": "TEMPLATE", "key": "parameterValue", "value": "wp2next.mtrc.io"}]}]}], "firingTriggerId": ["2147479573"], "tagFiringOption": "ONCE_PER_EVENT", "consentSettings": {"consentStatus": "NEEDED", "consentType": {"type": "LIST", "list": [{"type": "TEMPLATE", "value": "analytics_storage"}]}}, "notes": "GA4 for wp2next.mtrc.io. Fires on Initialization - All Pages. The site loads GTM only after analytics is granted (built-in banner, basic Consent Mode). cookie_domain is pinned to wp2next.mtrc.io so _ga is not shared with other mtrc.io sites. Public site ID, scrub-check: allow"},
+      {"accountId": "0", "containerId": "0", "tagId": "2", "name": "GA4 Event - copy_install_command", "type": "gaawe", "parameter": [{"type": "TEMPLATE", "key": "eventName", "value": "copy_install_command"}, {"type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-3VM8YNX50P"}, {"type": "LIST", "key": "eventSettingsTable", "list": [{"type": "MAP", "map": [{"type": "TEMPLATE", "key": "parameter", "value": "copy_location"}, {"type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - copy_location}}"}]}]}], "firingTriggerId": ["10"], "tagFiringOption": "ONCE_PER_EVENT", "consentSettings": {"consentStatus": "NEEDED", "consentType": {"type": "LIST", "list": [{"type": "TEMPLATE", "value": "analytics_storage"}]}}, "notes": "Pushed by the site code (see apps/web/analytics/README.md). Public site ID, scrub-check: allow"},
+      {"accountId": "0", "containerId": "0", "tagId": "3", "name": "GA4 Event - github_click", "type": "gaawe", "parameter": [{"type": "TEMPLATE", "key": "eventName", "value": "github_click"}, {"type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-3VM8YNX50P"}, {"type": "LIST", "key": "eventSettingsTable", "list": [{"type": "MAP", "map": [{"type": "TEMPLATE", "key": "parameter", "value": "link_url"}, {"type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - link_url}}"}]}, {"type": "MAP", "map": [{"type": "TEMPLATE", "key": "parameter", "value": "link_location"}, {"type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - link_location}}"}]}]}], "firingTriggerId": ["11"], "tagFiringOption": "ONCE_PER_EVENT", "consentSettings": {"consentStatus": "NEEDED", "consentType": {"type": "LIST", "list": [{"type": "TEMPLATE", "value": "analytics_storage"}]}}, "notes": "Pushed by the site code (see apps/web/analytics/README.md). Public site ID, scrub-check: allow"},
+      {"accountId": "0", "containerId": "0", "tagId": "4", "name": "GA4 Event - start_step", "type": "gaawe", "parameter": [{"type": "TEMPLATE", "key": "eventName", "value": "start_step"}, {"type": "TEMPLATE", "key": "measurementIdOverride", "value": "G-3VM8YNX50P"}, {"type": "LIST", "key": "eventSettingsTable", "list": [{"type": "MAP", "map": [{"type": "TEMPLATE", "key": "parameter", "value": "step"}, {"type": "TEMPLATE", "key": "parameterValue", "value": "{{DLV - step}}"}]}]}], "firingTriggerId": ["12"], "tagFiringOption": "ONCE_PER_EVENT", "consentSettings": {"consentStatus": "NEEDED", "consentType": {"type": "LIST", "list": [{"type": "TEMPLATE", "value": "analytics_storage"}]}}, "notes": "Pushed by the site code (see apps/web/analytics/README.md). Public site ID, scrub-check: allow"}
+    ],
+    "trigger": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "10",
+        "name": "CE - copy_install_command",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "copy_install_command"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "11",
+        "name": "CE - github_click",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "github_click"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "triggerId": "12",
+        "name": "CE - start_step",
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
+          {
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "start_step"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "variable": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "100",
+        "name": "DLV - copy_location",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "copy_location"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "101",
+        "name": "DLV - link_url",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "link_url"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "102",
+        "name": "DLV - link_location",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "link_location"
+          }
+        ]
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "variableId": "103",
+        "name": "DLV - step",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "step"
+          }
+        ]
+      }
+    ],
+    "builtInVariable": [
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "EVENT",
+        "name": "Event"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "PAGE_URL",
+        "name": "Page URL"
+      },
+      {
+        "accountId": "0",
+        "containerId": "0",
+        "type": "PAGE_PATH",
+        "name": "Page Path"
+      }
+    ]
+  }
+}

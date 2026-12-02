@@ -1,0 +1,48 @@
+{
+  "name": "@wp2next/web",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The wp2next project website (wp2next.mtrc.io). Also hosts the completed-migration counter endpoints.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . && node scripts/check-styles.mjs && node ../../packages/brand/scripts/design-md.mjs --check && node ../../scripts/check-us-english.mjs",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@wp2next/brand": "workspace:*",
+    "github-slugger": "catalog:",
+    "hast-util-to-jsx-runtime": "catalog:",
+    "hast-util-to-string": "catalog:",
+    "mdast-util-to-string": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "rehype-autolink-headings": "catalog:",
+    "rehype-slug": "catalog:",
+    "remark-gfm": "catalog:",
+    "remark-parse": "catalog:",
+    "remark-rehype": "catalog:",
+    "server-only": "catalog:",
+    "unified": "catalog:",
+    "unist-util-visit": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
+    "@types/hast": "catalog:",
+    "@types/mdast": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

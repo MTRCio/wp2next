@@ -1,0 +1,4 @@
+# Exact phrases check-us-english.mjs leaves alone. Keep this short: every entry needs a reason.
+# One phrase per line; text after " #" is a comment.
+
+colour-change      # brand.schema.json: deprecated enum value, still accepted so client brand files written before the rename to "color-change" validate

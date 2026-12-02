@@ -1,0 +1,127 @@
+/*
+ * primary   = MTRC orange fill, ink label (5.40:1). One per view.
+ * secondary = white with an ink outline.
+ * quiet     = an underlined label, no box.
+ */
+.button {
+  --button-pad-x: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--button-pad-x);
+  border: var(--rule-width) solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    border-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out);
+}
+
+.label {
+  display: inline-block;
+}
+
+.button[data-variant="primary"] {
+  background: var(--color-signal);
+  color: var(--color-on-signal);
+}
+
+.button[data-variant="primary"]:hover {
+  background: var(--color-signal-hover);
+}
+
+.button[data-variant="secondary"] {
+  border-color: var(--color-ink);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+.button[data-variant="secondary"]:hover {
+  background: var(--color-hover);
+}
+
+.button[data-variant="quiet"] {
+  --button-pad-x: var(--space-1);
+  min-height: 0;
+  padding-block: var(--space-1);
+  background: transparent;
+  color: var(--color-ink);
+  font-weight: var(--font-weight-body);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-ink-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* Quiet buttons look like a link but still get the 44px target (--control-height): an invisible
+   hit area centered on the label, so the visible size and the line it sits in do not change. */
+.button[data-variant="quiet"] {
+  position: relative;
+}
+
+.button[data-variant="quiet"]::before {
+  content: "";
+  position: absolute;
+  inset-block: min(0px, calc((100% - var(--control-height)) / 2));
+  inset-inline: min(0px, calc((100% - var(--control-height)) / 2));
+}
+
+.button[data-variant="quiet"]:hover {
+  text-decoration-color: var(--color-ink);
+  text-decoration-thickness: 2px;
+}
+
+.button[data-size="sm"] {
+  --button-pad-x: var(--space-3);
+  min-height: 2.25rem;
+  font-size: var(--text-xs);
+}
+
+.button[data-variant="quiet"][data-size="sm"] {
+  --button-pad-x: var(--space-1);
+  min-height: 0;
+}
+
+.button[data-size="lg"] {
+  --button-pad-x: var(--space-5);
+  min-height: 3.5rem;
+  font-size: var(--text-lg);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.button:disabled,
+.button[data-busy] {
+  cursor: not-allowed;
+}
+
+.button:disabled {
+  border-color: var(--color-rule);
+  background: var(--color-bg-muted);
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.button[data-variant="quiet"]:disabled {
+  border-color: transparent;
+  background: transparent;
+}
+
+.button[data-busy] {
+  cursor: progress;
+}
+
+.button[data-busy] .label::after {
+  content: "…";
+}

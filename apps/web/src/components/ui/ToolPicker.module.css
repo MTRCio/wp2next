@@ -1,0 +1,136 @@
+/* Shared by ToolPicker and OSPicker: one control grammar for every site-wide choice. */
+.picker {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Phones: an even two-column grid, so the set reads as one block instead of ragged rows. */
+@media (width < 40rem) {
+  .picker[data-layout="row"] .options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .picker[data-layout="row"] .choice {
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0 var(--space-1);
+  }
+}
+
+.picker[data-layout="stack"] .options {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  min-width: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out);
+}
+
+/* Enlarged text (200%) on a phone: a long label wraps inside its chip instead of pushing the row
+   off screen (WCAG 1.4.4). Words only break mid-word when one word alone is wider than the chip. */
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.check {
+  display: none;
+  font-size: 1.1em;
+}
+
+.input:hover + .choice {
+  background: var(--color-hover);
+}
+
+.input:checked + .choice {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.input:checked + .choice .check {
+  display: inline-block;
+}
+
+.input:focus-visible + .choice {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
+}
+
+/* A soft aside after a choice: "(recommended)", "(detected)". */
+.note {
+  font-weight: var(--font-weight-body);
+  color: var(--color-ink-muted);
+}
+
+.input:checked + .choice .note {
+  color: inherit;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+  max-width: var(--measure);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink-muted);
+}
+
+.hint > button {
+  min-height: 1.75rem;
+}

@@ -1,0 +1,9 @@
+/* The Move my site index's one sentence, under the title: lede size, never wider than the reading
+   measure, balanced so it wraps evenly. The layout is the shared banded template (PageBands). */
+.summary {
+  max-width: min(48ch, var(--measure));
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+  text-wrap: balance;
+}

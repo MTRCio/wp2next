@@ -1,0 +1,115 @@
+name: Migration completed
+description: Count a finished wp2next migration on the project's public counter (opt-in, no client data).
+title: "Migration completed: "
+labels: ["migration-completed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `wp2next report` fills this in for you after its completion check passes (all 12 phases done, the
+        production domain live, parity signed off or facelift mode, SEO parity with no blockers).
+
+        **This issue is public, and it shows your GitHub account.** "Anonymous" here means no client data,
+        not no identity. Leave out the site's domain, URLs, name, project code, people, emails, phone numbers,
+        IDs and keys. Only a showcase listing names the site, and only with the client's permission.
+  - type: input
+    id: report-id
+    attributes:
+      label: Report ID
+      description: The random UUID `wp2next report` made for this site (`report.id`). It lets maintainers drop duplicates.
+      placeholder: 00000000-0000-4000-8000-000000000000
+    validations:
+      required: true
+  - type: dropdown
+    id: listing
+    attributes:
+      label: Listing
+      options:
+        - anonymous
+        - showcase
+    validations:
+      required: true
+  - type: input
+    id: wp2next-version
+    attributes:
+      label: wp2next version
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Migration mode
+      options:
+        - pixel
+        - faithful
+        - facelift
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: Source type
+      options:
+        - gutenberg
+        - php-templates
+        - block-theme
+        - elementor
+        - divi
+        - wpbakery
+        - beaver-builder
+        - bricks
+        - oxygen
+        - avada
+        - other
+    validations:
+      required: true
+  - type: dropdown
+    id: pages
+    attributes:
+      label: Pages
+      options:
+        - 1-10
+        - 11-50
+        - 51-200
+        - 201+
+        - unknown
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: AI tool
+      options:
+        - claude-code
+        - codex
+        - cursor
+        - other
+    validations:
+      required: true
+  - type: input
+    id: month
+    attributes:
+      label: Month completed
+      placeholder: YYYY-MM
+    validations:
+      required: true
+  - type: input
+    id: showcase-name
+    attributes:
+      label: Site name (showcase)
+      description: Showcase only, and only with the client's permission. Leave empty for an anonymous report.
+  - type: input
+    id: showcase-domain
+    attributes:
+      label: Domain (showcase)
+      description: Showcase only, and only with the client's permission. A bare host like example.com.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: No client data included (no contact details, IDs, keys or URLs; a showcase listing adds only the site name and domain).
+          required: true
+        - label: "Showcase only: the client gave permission to list the site name and domain."

@@ -1,0 +1,122 @@
+.root {
+  position: relative;
+  display: inline-block;
+}
+
+/* A term stays inline so a multi-word term can wrap like the words around it. */
+.root[data-variant="term"] {
+  display: inline;
+}
+
+.trigger {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-align: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+/* A glossary word in running text: a subtle dotted underline, solid while open. */
+.root[data-variant="term"] .trigger {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--color-ink-muted);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+  /* Grow the hit area to the 44px target (--control-height) without moving the line: vertical
+     padding on an inline box is hit-tested but never changes the line box. The box's own height
+     is about 1.15em, so (44px - 1em) / 2 a side clears 44px at every text size. */
+  padding-block: calc((var(--control-height) - 1em) / 2);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.root[data-variant="term"] .trigger:hover,
+.root[data-variant="term"][data-open] .trigger {
+  text-decoration-style: solid;
+  text-decoration-color: var(--color-ink);
+}
+
+/* A small labeled control ("About this count"). */
+.root[data-variant="note"] .trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 1.75rem;
+  padding: 0 var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 0.2em;
+}
+
+/* The note keeps its small look; an invisible hit area brings it to the 44px target. */
+.root[data-variant="note"] .trigger::before {
+  content: "";
+  position: absolute;
+  inset-block: min(0px, calc((100% - var(--control-height)) / 2));
+  inset-inline: min(0px, calc((100% - var(--control-height)) / 2));
+}
+
+.root[data-variant="note"][data-open] .trigger,
+.root[data-variant="note"] .trigger:hover {
+  color: var(--color-ink);
+  text-decoration-color: currentcolor;
+}
+
+.bubble {
+  position: absolute;
+  z-index: 20;
+  bottom: calc(100% + var(--space-2));
+  /* Starts at the trigger's left edge; the script centers it on the trigger and clamps it 16px
+     inside the viewport through --tip-x. */
+  left: 0;
+  display: grid;
+  gap: var(--space-2);
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 32px));
+  padding: var(--space-3) var(--space-4);
+  border: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-popover);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-body);
+  line-height: var(--leading-snug);
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  transform: translateX(var(--tip-x, 0px));
+  animation: tip-in var(--duration-base) var(--ease-out);
+}
+
+.root[data-side="bottom"] .bubble {
+  top: calc(100% + var(--space-2));
+  bottom: auto;
+}
+
+/* The look is Link's chevron variant; here only its place in the bubble. */
+.more {
+  justify-self: start;
+}
+
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

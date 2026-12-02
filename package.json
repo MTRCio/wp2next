@@ -1,0 +1,21 @@
+{
+  "name": "wp2next",
+  "private": true,
+  "description": "wp2next: the agent skill (skills/wp2next) and the project website (apps/web).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MTRCio/wp2next"
+  },
+  "packageManager": "pnpm@11.10.0",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @wp2next/web dev",
+    "build": "pnpm --filter @wp2next/web build",
+    "typecheck": "pnpm --filter @wp2next/web typecheck",
+    "lint": "node scripts/check-us-english.mjs && pnpm -r lint",
+    "brand": "pnpm --filter @wp2next/brand build"
+  }
+}

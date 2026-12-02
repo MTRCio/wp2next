@@ -1,0 +1,178 @@
+.costs {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: var(--leading-snug);
+}
+
+.caption {
+  padding-block-end: var(--space-3);
+  caption-side: top;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  text-align: start;
+}
+
+.table thead th {
+  padding-block-end: var(--space-2);
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+  text-align: start;
+}
+
+.table thead th:last-child {
+  text-align: end;
+}
+
+.table tbody th,
+.table tbody td {
+  padding-block: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+  vertical-align: top;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.item {
+  padding-inline-end: var(--space-4);
+  font-weight: var(--font-weight-strong);
+  text-align: start;
+}
+
+.note {
+  display: block;
+  margin-block-start: var(--space-1);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-body);
+}
+
+/* The service names lead each note in ink, as in the /start/ cost table. */
+.service {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+/* Phones only: "Typical cost:" before the value, since the column head is hidden there. */
+.costLabel {
+  display: none;
+}
+
+.cost {
+  font-weight: var(--font-weight-strong);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.sum {
+  /* Small text in a column sized for body text: cap the line itself (about 70 characters). */
+  max-width: 60ch;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.link {
+  justify-self: start;
+}
+
+.intro {
+  max-width: var(--measure);
+  color: var(--color-ink-muted);
+}
+
+.times {
+  display: grid;
+  margin: 0;
+}
+
+.time {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.time:last-child {
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.timeLabel {
+  font-weight: var(--font-weight-strong);
+}
+
+.timeValue {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* Narrow screens and large text: each row stacks (item, note, then cost) so nothing scrolls sideways. */
+@media (width < 30em) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table tbody tr {
+    display: grid;
+    gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-start: var(--rule-width) solid var(--color-rule);
+  }
+
+  .table tbody tr:last-child {
+    border-block-end: var(--rule-width) solid var(--color-rule);
+  }
+
+  .table tbody th,
+  .table tbody td,
+  .table tbody tr:last-child th,
+  .table tbody tr:last-child td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .item,
+  .note {
+    overflow-wrap: anywhere;
+  }
+
+  .cost {
+    margin-block-start: var(--space-1);
+    font-size: var(--text-sm);
+    text-align: start;
+  }
+
+  .costLabel {
+    display: inline;
+    color: var(--color-ink-muted);
+    font-weight: var(--font-weight-body);
+  }
+}
+
+@media (width >= 60rem) {
+  .cost {
+    white-space: nowrap;
+  }
+}

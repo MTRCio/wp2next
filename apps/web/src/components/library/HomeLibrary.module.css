@@ -1,0 +1,15 @@
+.states {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+/* Clips the bands' edge-to-edge grounds to the specimen. */
+.frame {
+  display: grid;
+  overflow: hidden;
+  border: var(--rule-width) solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  padding-inline: var(--space-5);
+}

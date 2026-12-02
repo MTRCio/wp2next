@@ -1,0 +1,360 @@
+.scroll {
+  /* Positioned, so hidden text (absolute) inside the table is clipped by this scroller too. */
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.scroll:focus-visible {
+  outline-offset: var(--space-1);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  line-height: var(--leading-table);
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  min-width: 8rem;
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  vertical-align: top;
+  text-align: start;
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.cell:last-child {
+  padding-inline-end: 0;
+}
+
+.cell[data-align="center"] {
+  text-align: center;
+}
+
+.cell[data-align="right"] {
+  text-align: end;
+}
+
+/* Column heads: plain bold labels over an ink rule. */
+.table thead .cell,
+.doneHead {
+  padding-block: var(--space-2);
+  border-block-end: var(--rule-width) solid var(--color-ink);
+  font-weight: var(--font-weight-heading);
+  color: var(--color-ink);
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+/* Keyed table (no header row): the field name on the left, its value on the right. */
+.table[data-kind="keyed"] {
+  border-block-start: var(--rule-width) solid var(--color-ink);
+}
+
+.table[data-kind="keyed"] th.cell {
+  width: 10rem;
+  min-width: 8rem;
+  font-weight: var(--font-weight-strong);
+  color: var(--color-ink);
+}
+
+/* Steps: the Move my site step list, with a Done mark per row. */
+.doneHead {
+  width: 3.5rem;
+  padding-inline-end: var(--space-3);
+  text-align: start;
+}
+
+.done {
+  width: 3.5rem;
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  vertical-align: top;
+  border-block-end: var(--rule-width) solid var(--color-rule);
+}
+
+.table[data-kind="steps"] {
+  font-size: var(--text-base);
+}
+
+.table[data-kind="steps"] tbody .cell {
+  padding-block: var(--space-4);
+}
+
+.table[data-kind="steps"] tbody .done {
+  padding-block: calc(var(--space-4) - 0.1875rem);
+}
+
+.table code {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+/* A stacking table's column head inside each cell: phones only. */
+.cellLabel {
+  display: none;
+}
+
+/* Phones: a stacking table (Move my site pages) becomes one block per row. The row's first cell is
+   its title; a "What you do…" cell follows it, then the rest, each under its column head. */
+@media (width < 40rem) {
+  .table[data-stack],
+  .table[data-stack] tbody,
+  .table[data-stack] tr {
+    display: block;
+  }
+
+  .table[data-stack] {
+    border-block-start: var(--rule-width) solid var(--color-ink);
+  }
+
+  .table[data-stack] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table[data-stack] tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-block-end: var(--rule-width) solid var(--color-rule);
+  }
+
+  .table[data-stack] tbody .cell {
+    order: 2;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .table[data-stack] tbody .cell:first-child {
+    order: 0;
+    font-weight: var(--font-weight-strong);
+  }
+
+  .table[data-stack] tbody .cell[data-lead] {
+    order: 1;
+  }
+
+  /* The step list: the Done mark sits in a narrow column beside the step's title, what you do and
+     the time, so the time is never cut off at the screen's edge. */
+  .table[data-kind="steps"][data-stack] tbody tr {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+    row-gap: var(--space-3);
+  }
+
+  .table[data-kind="steps"][data-stack] tbody .done {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table[data-kind="steps"][data-stack] tbody .cell {
+    grid-column: 2;
+  }
+
+  /* The Done cell comes first in the row, so the step's title is the cell after it. */
+  .table[data-kind="steps"][data-stack] tbody .done + .cell {
+    order: 0;
+    font-weight: var(--font-weight-strong);
+  }
+
+  .table[data-stack] .cellLabel {
+    display: block;
+    margin-block-end: var(--space-1);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-strong);
+    line-height: var(--leading-snug);
+    color: var(--color-ink-muted);
+  }
+}
+
+@media (width >= 60rem) {
+  .cell {
+    min-width: 0;
+  }
+}
+
+/* The calm pages (Move my site) give each row more room, so a long note never crowds the next row. */
+[data-density="calm"] .table[data-kind="default"]:not([data-layout]) tbody .cell {
+  padding-block: var(--space-4);
+}
+
+/* The item names on those pages are short terms ("Content editing"): keep each on one line. */
+@media (width >= 40rem) {
+  [data-density="calm"] .table[data-kind="default"]:not([data-layout]) tbody .cell:first-child {
+    min-width: 9.5rem;
+  }
+}
+
+/* Rows table (<!-- table: rows -->, the /start/ step list and cost table): one row per item, the
+   title in ink with its body in muted small text under it, then a short value (time, cost) at the
+   end. The same shape as the home page's cost table (components/home/Costs.module.css). */
+.table[data-layout="rows"] {
+  --row-title-lh: calc(var(--text-base) * var(--leading-snug));
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.table[data-layout="rows"] .cell {
+  min-width: 0;
+}
+
+.table[data-layout="rows"] thead .cell,
+.table[data-layout="rows"] .doneHead {
+  padding-block: 0 var(--space-2);
+  border-block-end-color: var(--color-rule);
+  color: var(--color-ink-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-strong);
+}
+
+.table[data-layout="rows"] tbody .cell {
+  padding-block: var(--space-4);
+}
+
+.table[data-layout="rows"] tbody .cell[data-part="title"] {
+  font-weight: var(--font-weight-body);
+}
+
+.table[data-layout="rows"] .cell[data-part="value"] {
+  /* As narrow as its longest value, capped at the value's own 10.5rem (it wraps past that), the
+     width of the home page's cost column. Keep values short ("20 min", "$20/month"); detail goes
+     in the body. */
+  width: 1%;
+  padding-inline: var(--space-5) 0;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.table[data-layout="rows"] tbody .cell[data-part="value"] {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.cellTitle {
+  display: block;
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+.cellBody {
+  display: block;
+  max-width: 60ch;
+  margin-block-start: var(--space-1);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-body);
+}
+
+.cellValue {
+  /* A set width (its one-line width, capped), so the nowrap cell can't squeeze it to its longest word. */
+  display: inline-block;
+  width: max-content;
+  max-width: 10.5rem;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* The step list's Done mark: centered on the title's first line. */
+.table[data-layout="rows"][data-kind="steps"] tbody .done {
+  padding-block: calc(var(--space-4) + (var(--row-title-lh) - 1.75rem) / 2) var(--space-4);
+}
+
+.table[data-layout="rows"] .done > * {
+  display: grid;
+}
+
+/* Phones: each row is one block (title, body, then each value as a small labeled line), so
+   nothing scrolls sideways at 320px. The Done mark sits beside the title. */
+@media (width < 40rem) {
+  .table[data-layout="rows"],
+  .table[data-layout="rows"] tbody {
+    display: block;
+  }
+
+  .table[data-layout="rows"] {
+    border-block-start: var(--rule-width) solid var(--color-rule);
+  }
+
+  .table[data-layout="rows"] thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table[data-layout="rows"] tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-block-end: var(--rule-width) solid var(--color-rule);
+  }
+
+  .table[data-layout="rows"] tbody .cell,
+  .table[data-layout="rows"] tbody .done {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .table[data-layout="rows"] tbody .cell[data-part="value"] {
+    width: auto;
+    padding: 0;
+    text-align: start;
+    white-space: normal;
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+  }
+
+  .table[data-layout="rows"] .cellValue {
+    display: inline;
+    width: auto;
+    max-width: none;
+  }
+
+  .table[data-layout="rows"] .cellLabel {
+    display: inline;
+    color: var(--color-ink-muted);
+    font-weight: var(--font-weight-body);
+  }
+
+  .table[data-layout="rows"] .cellLabel::after {
+    content: ": ";
+  }
+
+  .table[data-layout="rows"][data-kind="steps"] tbody tr {
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .table[data-layout="rows"][data-kind="steps"] tbody .done {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    padding: 0;
+    margin-block-start: calc((var(--row-title-lh) - 1.75rem) / 2);
+  }
+
+  .table[data-layout="rows"][data-kind="steps"] tbody .cell {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,79 @@
+/* "Your progress" on the Move my site index: the next step, one orange button, and a quiet reset. */
+.resume {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  max-width: var(--measure);
+  padding: var(--space-5);
+  border: var(--rule-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  /* Clears the sticky header and, on phones, the "On this page" bar when the ScrollNav jumps here. */
+  scroll-margin-top: var(--space-8);
+}
+
+.status {
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--color-ink-muted);
+}
+
+.count {
+  color: var(--color-ink);
+  font-weight: var(--font-weight-strong);
+}
+
+/* The button label can be long ("Continue with step 6: Rebuild your site (migrate)"): let it wrap. */
+.action {
+  max-width: 100%;
+}
+
+.reset {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.reset:has(> button, > .confirm) {
+  padding-block-start: var(--space-3);
+  border-block-start: var(--rule-width) solid var(--color-rule);
+}
+
+.confirm {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.question {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.message {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-ink);
+}
+
+@media (width < 30rem) {
+  .resume {
+    padding: var(--space-4);
+  }
+}
+
+/* The /start/ hero's centerpiece: a little more room on desktop. */
+@media (width >= 60rem) {
+  .resume {
+    padding: var(--space-6);
+  }
+}

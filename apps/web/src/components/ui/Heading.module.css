@@ -1,0 +1,52 @@
+.heading {
+  max-width: 34ch;
+  color: var(--color-ink);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.heading[data-size="display"] {
+  max-width: 24ch;
+  font-size: var(--text-display);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.1;
+}
+
+.heading[data-size="1"] {
+  font-size: var(--text-3xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+.heading[data-size="2"] {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.01em;
+}
+
+.heading[data-size="3"] {
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.heading[data-size="4"] {
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+}
+
+.heading[data-size="5"] {
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--leading-snug);
+}
+
+.heading[data-size="6"] {
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* A command as a title: the mono, 600, no tracking (after the sizes, so it wins their tracking). */
+.heading[data-code] {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-strong);
+  letter-spacing: 0;
+}

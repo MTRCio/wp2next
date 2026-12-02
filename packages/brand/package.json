@@ -1,0 +1,16 @@
+{
+  "name": "@wp2next/brand",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "wp2next brand source: identity values, marks and the root DESIGN.md generator. No runtime code.",
+  "license": "MIT",
+  "exports": {
+    "./brands/*": "./brands/*",
+    "./logo/*": "./logo/*"
+  },
+  "scripts": {
+    "build": "node scripts/design-md.mjs",
+    "lint": "node scripts/design-md.mjs --check"
+  }
+}

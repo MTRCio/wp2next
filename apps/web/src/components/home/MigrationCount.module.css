@@ -1,0 +1,20 @@
+.count {
+  /* Holds the line's height while the count loads, so nothing below it jumps. */
+  min-height: 2.75rem;
+}
+
+/* One Small-role unit: the count and the note on how counting works read as a single line of detail. */
+.line {
+  /* The reading measure for small text, not a narrow 38ch box: the count and the note read as
+     one or two full lines instead of a cramped column beside empty space. */
+  max-width: 60ch;
+  text-wrap: pretty;
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.number {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}

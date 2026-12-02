@@ -1,0 +1,82 @@
+/*
+ * A white bar on the bottom edge with a mid-gray top rule (separation by rule, not shadow). Above
+ * the sticky bars and rails (10), below the header's open menu (15) and toggletips (20). Text and
+ * buttons share one row from 960px; on phones the text sits above two equal buttons.
+ */
+.banner {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 12;
+  border-block-start: var(--rule-width) solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+/* The bar itself takes focus only when opened from Cookie settings; the ring sits inside the edge. */
+.banner:focus-visible {
+  outline-offset: calc(var(--focus-width) * -1);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-3);
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-3) var(--gutter) max(var(--space-3), env(safe-area-inset-bottom));
+}
+
+.text {
+  max-width: var(--measure);
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.actions {
+  display: grid;
+  /* Two equal halves on phones: neither answer looks bigger. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+@media (width >= 40rem) {
+  .actions {
+    width: max-content;
+    grid-template-columns: repeat(2, 1fr); /* sized to the longer label, both the same */
+  }
+
+  .choice {
+    white-space: nowrap;
+  }
+}
+
+@media (width >= 60rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-5);
+  }
+}
+
+/* A small rise from just below, opacity first; nothing under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .banner:not([data-forced]) {
+    animation: rise var(--duration-base) var(--ease-out);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* /components: the same bar, drawn in place. */
+.banner[data-forced] {
+  position: static;
+  z-index: auto;
+  border: var(--rule-width) solid var(--color-border);
+}
