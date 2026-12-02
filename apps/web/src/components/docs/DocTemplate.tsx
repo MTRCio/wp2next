@@ -214,7 +214,7 @@ function runOverviewBlocks(): OverviewBlock[] {
     {
       id: "commands",
       title: "Commands",
-      summary: `All ${nav.commands.length} commands, one page each. The ones used most:`,
+      summary: "One page per command. The ones used most:",
       href: "/reference/commands/",
       more: `All ${nav.commands.length} commands`,
       links: topCommands.map((p) => ({ href: p.route, label: p.shortTitle, code: true, note: commandNote.get(p.route.split("/").at(-2) ?? "") })),
@@ -222,7 +222,7 @@ function runOverviewBlocks(): OverviewBlock[] {
     {
       id: "reference",
       title: "Reference",
-      summary: "The exact details: settings, variables and scripts.",
+      summary: "The exact details, to look up when you need them.",
       href: "/reference/",
       more: "About the reference",
       links: nav.reference.map((p) => ({ href: p.route, label: p.title, note: REFERENCE_NOTES[p.route] })),

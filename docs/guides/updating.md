@@ -120,9 +120,9 @@ if ($LASTEXITCODE -eq 0 -and (Test-Path "$new\skills\wp2next")) {
 ```
 <!-- /os -->
 
-If the download fails, the commands stop before touching your installed copy; check your internet
-connection and run them again. The `~/.agents/skills` copy is replaced only if you have one.
-`wp2next update` does this for you, after asking.
+If the download fails, check your internet connection and run the commands again. The
+`~/.agents/skills` copy is replaced only if you have one. `wp2next update` does this for you,
+after asking.
 
 ### Codex's `$skill-installer`
 
@@ -183,9 +183,7 @@ Each is its own question, and only asked if your site needs it:
   it), and `@types/node`
   moves to 24. pnpm 11 only runs install scripts for packages listed under `allowBuilds` in
   `pnpm-workspace.yaml`, so `upgrade` adds the ones pnpm reports as blocked, each with a reason.
-  It then regenerates `pnpm-lock.yaml` and checks that the site builds and still matches. Install
-  Node 24 and pnpm 11.10.0 on your computer first (see
-  [quick-start.md](quick-start.md#toolchain)).
+  It then regenerates `pnpm-lock.yaml` and checks that the site builds and still matches.
 - **The component library moves from `/dev/` to `/components/`.** It is a private page for
   developers (never linked, hidden from search engines), so there's no redirect. It is now off on the
   live site and on in previews by default; the Vercel setting `WP2NEXT_COMPONENTS_ROUTE` (`on` or
@@ -204,7 +202,8 @@ Each is its own question, and only asked if your site needs it:
 
 - Commit or set aside any work in progress. The upgrade refuses to start with uncommitted changes.
 - The site should build cleanly as it is (`wp2next upgrade` checks).
-- Node.js 24 and pnpm 11.10.0 on your computer (`node --version`, `pnpm --version`). Node 24 is the
+- Node.js 24 and pnpm 11.10.0 on your computer (`node --version`, `pnpm --version`; see
+  [quick-start.md](quick-start.md#toolchain)). Node 24 is the
   toolchain baseline: upgraded sites pin it.
 - Have your password manager unlocked: building the site needs its Sanity settings.
 

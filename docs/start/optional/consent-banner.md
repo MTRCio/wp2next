@@ -31,7 +31,7 @@ waits for the visitor's answer, and checks that it really does before launch.
 
 ## What it costs
 
-wp2next never picks a banner service for you. Some common ones, checked 2026-12 (the
+Some common banner services, checked 2026-12 (the
 [tracking guide](../../guides/tracking-and-search.md#comparison-checked-2026-12) compares eight):
 
 | Service | Free tier | Paid from | Also writes your policy pages? |

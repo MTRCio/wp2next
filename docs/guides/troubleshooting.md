@@ -1,7 +1,5 @@
 # Troubleshooting
 
-> [!NOTE]
-> For people running migrations (freelancers, agencies, developers). Moving your own site? See the [plain-language version](../start/if-it-stops.md).
 
 The problems people hit most often, what they mean, and how to fix them. Start with
 `wp2next doctor` (Claude desktop and Claude Code plugin: `/wp2next:doctor`; Codex: `$wp2next doctor`;
@@ -188,11 +186,10 @@ the copy doesn't change when the clone does.
 
 ## The WordPress copy in Local
 
-**wp2next can't connect to the WordPress database.**
-The Local site isn't running. Start it in Local. The database connection only exists while the site is
-started, and its address can change between restarts, so wp2next reads it fresh each time. On Windows
-the connection is a TCP port on `localhost` (the site's **Database** tab), not a socket. From WSL2 it
-only works with mirrored networking ([windows.md](windows.md#wsl2-advanced)).
+**wp2next can't connect to the WordPress database.** The Local site isn't running. Start it in
+Local. Its database address can change between restarts, so wp2next reads it fresh each time. On
+Windows the connection is a TCP port on `localhost` (the site's **Database** tab), not a socket.
+From WSL2 it only works with mirrored networking ([windows.md](windows.md#wsl2-advanced)).
 
 **Windows: a `wp search-replace` in Local's Site Shell changes nothing.**
 Site Shell on Windows is `cmd.exe`, which passes single quotes through literally. Use double quotes.

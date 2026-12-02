@@ -3,8 +3,7 @@
 
 By default wp2next makes the new site look like the old one. A facelift gives it a **new visual
 design** instead, while keeping everything that makes it work: the content, the pages, the web
-addresses, the search setup, the forms and the tracking. Visitors and Google see the same site, and it
-looks new.
+addresses, the search setup, the forms and the tracking.
 
 **Time:** longer than a like-for-like move, because it needs design decisions and your approval before the build · **Cost:** the design tool is free and open source · **You need:** the free impeccable design skill, and someone who can approve a new look
 
@@ -31,8 +30,7 @@ wp2next asks before making one and writes it down.
 ## What it costs
 
 The facelift uses **impeccable**, a free, open-source design skill for AI tools
-([github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0). The main cost is
-time: yours, to review and approve the new direction.
+([github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0).
 
 > [!NOTE]
 > impeccable records anonymous usage data by default (which design directions were shown and picked).

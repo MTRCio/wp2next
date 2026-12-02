@@ -187,7 +187,6 @@ texts. Ask, then fix or record the answer.
 
 ## What the scan can't do
 
-- It can't decide whether a law applies. That's the "Needs your answers" list.
 - The EU check uses a German browser language and timezone, not an EU internet address. A banner that
   decides by IP address may behave differently for real EU visitors. Check through an EU VPN or the
   banner's preview mode.
@@ -195,8 +194,6 @@ texts. Ask, then fix or record the answer.
 - Banner detection relies on known script and cookie names, which are **unverified**. Confirm the
   banner product and ID in the client's account.
 - It doesn't read your emails (unsubscribe links, postal address) or your form back end.
-- It can only test tracking that is switched on. On a build with analytics turned off it reports that
-  instead of pretending the consent checks passed.
 
 ## Related
 

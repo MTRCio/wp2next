@@ -2,7 +2,7 @@
 
 You can move your site without any of these. Each one adds something useful on top of the seven
 required steps. Most are switched on by answering one question in the interview, or by running one
-command later. Skip anything you don't need. You can come back to it after launch.
+command later. You can come back to any of them after launch.
 
 The one we recommend for every site is the **compliance scan**.
 
@@ -10,7 +10,7 @@ The one we recommend for every site is the **compliance scan**.
 |---|---|---|---|
 | [Password manager](password-manager.md) | Keeps your site's keys and tokens in a password manager | You use 1Password, Bitwarden or Keeper (pick it), or you want a copy of every key you can get back later. Otherwise pick **None of these**, then **macOS Keychain** (free, built into your Mac) | Free to a few dollars a month |
 | [Analytics and tags](analytics-and-tags.md) | Counts visitors and leads, and loads ad tags (Google Ads, Meta, LinkedIn…) | You want to know how many people visit and contact you, or you run ads | Google's tools are free; privacy-first tools from $9/month |
-| [Consent banner](consent-banner.md) | Asks visitors before tracking cookies are set | You get visitors from, or advertise to, the EU, UK or Switzerland | Free tiers exist; paid plans from about $6/month (checked 2026-12) |
+| [Consent banner](consent-banner.md) | Asks visitors before tracking cookies are set | You get visitors from, or advertise to, the EU, UK or Switzerland | Free tiers exist; paid plans from about $6/month |
 | [Forms to a CRM](forms-to-a-crm.md) | Copies each form message into HubSpot, monday.com or an automation tool | Your leads are managed in a CRM, not just an inbox | No extra cost from wp2next; your CRM plan applies |
 | [New design (facelift)](new-design-facelift.md) | Gives the site a new look while keeping its content, pages and web addresses | The old design looks dated or has real usability problems | The design tool is free; it takes longer |
 | [Compliance scan](compliance-scan.md) **(recommended)** | Checks privacy pages, the cookie banner, accessibility and form wording, and writes a to-do list | Every site. wp2next also runs it as a check before launch | Free |

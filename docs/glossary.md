@@ -150,9 +150,8 @@ Aliases: canonical, canonical address, rel=canonical
 
 The check at the end of each migration phase. The agent doesn't start the next phase until it passes, and often asks for your approval.
 
-Checkpoints are where you review what was built (for example the parity report) and say yes or
-ask for changes. Progress is saved in `wp2next.json`, so you can stop at a checkpoint and continue
-later.
+At a checkpoint you review what was built (for example the parity report) and can ask for changes.
+Progress is saved in `wp2next.json`, so you can stop at a checkpoint and continue later.
 
 Related: [Phase](#phase), [wp2next.json](#wp2nextjson)
 Aliases: checkpoints
@@ -451,7 +450,7 @@ Case: exact
 
 Your website's address, such as `example.com`. You rent it from a registrar, usually yearly. It should belong to the business, and the move doesn't change it.
 
-You keep your domain and keep paying your registrar as today. At go-live only its DNS records
+You keep paying your registrar as today. At go-live only its DNS records
 change, so the address points at the new site. See [step 7](start/7-go-live.md).
 
 Related: [Registrar](#registrar), [DNS](#dns), [Nameserver](#nameserver)
@@ -1426,7 +1425,7 @@ Aliases: project config
 
 Windows Subsystem for Linux: a full Linux system inside Windows. wp2next runs natively on Windows; WSL2 is an advanced option for agencies.
 
-The native Windows setup is recommended. The WSL2 path needs mirrored networking so Linux can reach
+The WSL2 path needs mirrored networking so Linux can reach
 Local's database on Windows, and plugins aren't available in the Claude app's WSL sessions (checked
 2026-12). Claude Code's sandbox works in WSL2 but not on native Windows. See
 [guides/windows.md](guides/windows.md#wsl2-advanced).

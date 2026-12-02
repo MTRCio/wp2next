@@ -6,8 +6,7 @@ scripts from ad platforms such as Google Ads, Meta or LinkedIn that measure your
 these up on the new site, carry over the ones your WordPress site already has, and register the site
 with Google Search Console and Bing so you can see how search engines treat it.
 
-This page walks you through it. You make a few choices in the interview, then spend some time in
-Google's websites creating accounts and clicking **Import** and **Publish**. Your AI tool writes
+You create the accounts in Google's websites and click **Import** and **Publish**. Your AI tool writes
 everything that goes into the site.
 
 **Time:** a few minutes of questions in the interview, plus about an hour in Google's websites, plus up to a few days waiting for Google to confirm your domain · **Cost:** Google's tools and PostHog's free tier cost nothing, and Vercel Web Analytics comes with Vercel; privacy-first tools from $9/month (below) · **You need:** a Google account your business controls, and access to wherever your domain's DNS is managed (or the person who has it)
@@ -60,8 +59,8 @@ business, add the new site as a new property inside it. Don't put it in someone 
 web designer's, an agency's), and don't mix two websites in one property.
 ([Why](../../guides/google-tracking-setup.md#one-property-per-site-in-the-right-account))
 
-**Already have Google Analytics on your WordPress site?** Keep using that property, so you keep your
-history. Skip to step 3 and tell the AI tool you already have it.
+**Already have Google Analytics on your WordPress site?** Keep using that property. Skip to step 3
+and tell the AI tool you already have it.
 
 ### 2. Create your Google Analytics property
 
@@ -137,7 +136,7 @@ $wp2next tracking
    and variables**. This never replaces anything already in the container.
 4. Click **Continue**, then **Confirm**.
 
-Nothing goes live yet. You publish at launch, when the AI tool asks you to (step 8).
+Nothing goes live yet. You publish at launch, when the AI tool asks you to (step 9).
 
 If your site needs a consent banner, the `README.md` checklist says whether you add it in Tag Manager
 too, and how. See [Consent banner](consent-banner.md).
@@ -197,8 +196,7 @@ After launch, in Search Console, open **Sitemaps** and submit `sitemap.xml`.
 
 ## You'll know it worked when
 
-- Until launch, analytics is switched off on purpose, so test visits don't count. It is turned on
-  during go-live ([step 7](../7-go-live.md)).
+- Until launch, analytics is switched off on purpose, so test visits don't count.
 - After launch, Google Analytics' **Realtime** report shows your own visit from your phone (on mobile
   data, not office Wi-Fi), and a test form message shows up as one lead.
 - Search Console shows your domain as verified, and later accepts your sitemap.
@@ -206,7 +204,6 @@ After launch, in Search Console, open **Sitemaps** and submit `sitemap.xml`.
 
 ## If something goes wrong
 
-- Nothing in your analytics before launch is normal (see above).
 - Search Console says it can't find the record: wait a day or two and click **Verify** again. Check you
   added it where your DNS is actually managed.
 - The import fails: run the tracking command again and import the new file. Don't edit the file.

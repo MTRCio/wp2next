@@ -116,10 +116,9 @@ at the current DNS host doesn't need this.
 
 ## 3. Protect email
 
-The web cutover must not touch email. **Never change MX, SPF, DKIM or DMARC records as part of a web
-cutover.** If you only edit the website's A and CNAME records at the current DNS host, the email
-records are left exactly as they are. That is the main reason [Option A](#4-choose-how-to-switch) is
-the default.
+**Never change MX, SPF, DKIM or DMARC records as part of a web cutover.** If you only edit the
+website's A and CNAME records at the current DNS host, the email records are left exactly as they
+are. That is the main reason [Option A](#4-choose-how-to-switch) is the default.
 
 If you switch nameservers (Option B), recreate every MX, TXT and SRV record at the new DNS host
 **before** the switch, compare them (see [11. Check the records](#11-check-the-records)), and keep the
@@ -213,7 +212,7 @@ What to expect to see (checked 2026-12, [Vercel troubleshooting](https://vercel.
 | Name | Type | Value | Notes |
 |---|---|---|---|
 | `@` (apex) | A | The address the project shows. Many projects show `76.76.21.21`; newer ones can show another address, such as `216.198.79.1`. | Remove every other A and AAAA record on the apex. | <!-- scrub-check: allow (Vercel published addresses) -->
-| `www` | CNAME | A project-specific host, such as `d1d4fc829fe7bc7c.vercel-dns-017.com.` | Remove any A or AAAA record on `www`. Copy the value exactly, trailing period included. |
+| `www` | CNAME | A project-specific host, such as `d1d4fc829fe7bc7c.vercel-dns-017.com.` | Remove any A or AAAA record on `www`. |
 
 - **Remove AAAA records** for the apex and `www`. Vercel doesn't serve custom domains over IPv6, and
   leftover AAAA records send some visitors to the old server
@@ -290,8 +289,6 @@ If the proxy really must stay on:
 - use SSL mode **Full (strict)**; **Flexible** causes an `ERR_TOO_MANY_REDIRECTS` loop;
 - leave `http://…/.well-known/acme-challenge/*` unredirected;
 - never cache `/.well-known/vercel/*`.
-
-Resend's records must never be proxied either.
 
 ## 8. Verification records
 
@@ -449,8 +446,7 @@ The rollback plan is simple because of the preparation:
 - **Tag Manager:** if WordPress and the new site share one container and the new-site version was
   published at launch, WordPress is now running the new site's tags. Re-publish the previous
   container version (Versions → the pre-launch version → Publish; path UNVERIFIED, check in the UI).
-- **Option B is slow to roll back:** restoring the old nameservers can take 24–48 hours again. Another
-  reason to prefer Option A.
+- **Option B is slow to roll back:** restoring the old nameservers can take 24–48 hours again.
 - **If the new site itself is the problem** (a bad release, not DNS), don't touch DNS: roll back the
   deployment in Vercel, which takes effect immediately
   ([Vercel](https://vercel.com/docs/domains/working-with-domains/deploying-and-redirecting)).
@@ -521,7 +517,6 @@ The cutover is steps 2–3 of phase 12 in `migrate`. The agent:
 - lists the existing records with you and tells you the exact records to change;
 - changes records itself only when DNS is on Vercel (`vercel dns add …`), and only after you say yes.
   Anywhere else, the person who controls DNS makes the change;
-- never changes DNS without an explicit request;
 - runs the redirect check, the post-launch scans and the Search Console steps after the switch.
 
 To resume the build at the cutover, run `migrate` in the site's project folder:

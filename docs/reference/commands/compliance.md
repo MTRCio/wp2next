@@ -32,7 +32,7 @@ know (is the business covered by a law, are phone numbers used for marketing) ar
 result is "no open high findings". If you ask "do I legally need X?", it says the scan can't decide
 that and points you to a lawyer.
 
-It doesn't fix anything itself. Findings become work elsewhere: consent and tracker issues go to
+Findings become work elsewhere: consent and tracker issues go to
 [`tracking`](tracking.md) or the build; missing legal pages need text from the client or their consent
 banner's policy generator (wp2next builds the page and footer link, never the legal text); form wording
 needs the client's approval; accessibility fixes go into shared components.

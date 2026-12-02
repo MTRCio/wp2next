@@ -25,7 +25,7 @@ the report's questions, and triages each high-priority finding with you:
 - WordPress quirks in pixel mode: kept unless you approve a change;
 - rejected findings are written down so the next critique doesn't raise them again.
 
-It fixes nothing itself. Fixes go through `polish` or the normal build.
+Fixes go through `polish` or the normal build.
 
 **Without impeccable** it uses a built-in checklist (hierarchy, navigation, readability, consistency,
 forms, feedback states, content, mobile, trust signals, the generic "AI look"), scored 0–4 with

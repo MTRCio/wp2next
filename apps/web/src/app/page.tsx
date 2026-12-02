@@ -64,7 +64,6 @@ export default function Home() {
               {...section("what-happens")}
               tone="muted"
               answer="Seven steps: you do the first four, and from step 5 the AI tool does the rebuild, stopping for your approval at every checkpoint."
-              lede={<p>Every step has a page of its own. You do steps 1 to 4; from step 5 the AI tool asks the questions.</p>}
             >
               <HomeSteps steps={steps} />
               <p className={styles.after}>
@@ -76,7 +75,6 @@ export default function Home() {
               {...section("checks")}
               wide
               answer="Each check writes a report into your project, and anything it can't confirm stays open for you to decide."
-              lede={<p>You can read what each check compared and what it found.</p>}
             >
               <Checks />
             </HomeSection>
@@ -85,7 +83,7 @@ export default function Home() {
               {...section("ownership")}
               tone="muted"
               answer="Everything is set up in accounts that belong to you."
-              lede={<p>There is no platform to rent and no fee for wp2next itself.</p>}
+              lede={<p>There is no platform to rent.</p>}
             >
               <Ownership />
             </HomeSection>
@@ -98,7 +96,7 @@ export default function Home() {
                   if you stop the AI plan.
                 </>
               }
-              lede={<p>The services your new site runs on are not all free: a business site needs at least two paid plans, the AI tool and Vercel Pro. A $20 AI plan is enough for upkeep; for the rebuild itself we recommend a plan around $100 a month.</p>}
+              lede={<p>With the $100 AI plan we recommend for the rebuild, the build months come to about $120.</p>}
             >
               <Costs />
             </HomeSection>
@@ -115,7 +113,7 @@ export default function Home() {
                   .
                 </>
               }
-              lede={<p>It is free under the MIT License. No client sites or details from that work are shown here.</p>}
+              lede={<p>No client sites or details from that work are shown here.</p>}
             >
               <MadeBy />
             </HomeSection>

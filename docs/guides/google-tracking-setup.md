@@ -109,9 +109,7 @@ Notes on roles:
   covers everything on this page except managing users. Only email addresses tied to a Google Account
   can be added. The last Administrator can't remove themselves.
 - **Search Console** has four levels: Owner, Full, Restricted and Associate. An owner can add another
-  **delegated owner** directly. Linking GA4 to Search Console (step 9) needs a **verified** owner,
-  meaning someone who verified with their own DNS record, not a delegated one. Usually the business
-  makes that link itself.
+  **delegated owner** directly.
 - **Search Console** allows 100 non-owner users per property.
 
 The helper accepts each invitation by email. What the business sends the helper is: the accepted
@@ -256,7 +254,7 @@ Source: [Import a container](https://support.google.com/tagmanager/answer/610699
    only use it on a brand-new, empty one.)
 5. Click **Continue**, read the summary of what will be added or changed, then click **Confirm**.
 
-Nothing is live yet. Imported tags reach the site only when you publish (step 7).
+Imported tags reach the site only when you publish (step 7).
 
 If you change something later and regenerate the file, import it again the same way. Renamed
 duplicates (with a suffix) mean a tag existed under the same name: delete the older copy.
@@ -264,7 +262,7 @@ duplicates (with a suffix) mean a tag existed under the same name: delete the ol
 ## 6. Consent Mode with a consent banner template
 
 Only if the site has visitors from the EU, UK or Switzerland (`tracking.consent` is `consent-mode-v2`).
-US-only sites skip this step. Background: [Consent](tracking-and-search.md#consent) and
+Background: [Consent](tracking-and-search.md#consent) and
 [Consent banner](../start/optional/consent-banner.md). Source for this step:
 [Consent mode in Tag Manager](https://support.google.com/tagmanager/answer/10718549) (checked 2026-12).
 

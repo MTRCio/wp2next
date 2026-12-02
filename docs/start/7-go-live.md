@@ -9,15 +9,10 @@ touched, and the AI tool asks before every change.
 
 ## Do this
 
-> [!WARNING]
-> **Change only the two website records.** Moving your whole DNS to another company ("changing
-> nameservers") stops your email unless every email record is copied over first. See
-> [What actually changes](#what-actually-changes).
 
-1. **Find out who controls your DNS.** It's usually the company where you bought the domain, your old
-   web host, or Cloudflare. You told the AI tool who controls it in step 6; if that isn't you, ask
-   that person to be available on launch day. To see where it is, ask the AI tool ("Who hosts the DNS
-   for example.com?"), or check yourself:
+1. **Find out who controls your DNS.** It's usually the company where you bought the domain, your
+   old web host, or Cloudflare. You told the AI tool who controls it in step 6. To see where it is,
+   ask the AI tool ("Who hosts the DNS for example.com?"), or check yourself:
 
 <!-- os -->
 **macOS**
@@ -68,7 +63,7 @@ pane for this: which shell it opens on Windows isn't documented (UNVERIFIED), an
    | **B. Lighthouse** | Accessibility and SEO scores of every page, compared with your WordPress site | No page scores lower than WordPress did, or you accept each drop in writing. Speed is reported but doesn't block launch |
    | **C. SEO parity** | Every old page address, title, description, social preview, structured data, sitemap and `robots.txt`, compared with WordPress | No open blocker, or each difference is a change you approved |
 
-The AI tool runs them for you during this phase. You can re-run them yourself any time:
+You can re-run them yourself any time:
 
 <!-- tools -->
 **Claude desktop**
@@ -166,8 +161,8 @@ curl.exe -IL https://example.com        # the last response should say 200
    changed."
 
 10. **Come back after a few days** (Search Console data takes days to appear). Check Search
-    Console's Pages and Sitemaps reports, and Bing if you chose it. Run the after-launch checkup (`seo audit`) a few days in, then monthly or after big
-    content changes.
+    Console's Pages and Sitemaps reports, and Bing if you chose it. Run the after-launch checkup
+    (`seo audit`) then, and again monthly or after big content changes.
 
 <!-- tools -->
 **Claude desktop**
@@ -238,12 +233,6 @@ Going live changes **only the website signposts**, so they point at Vercel inste
 Everything else stays exactly as it is. You don't move your domain to another company, and you don't
 touch your email settings.
 
-> [!WARNING]
-> **Your email keeps working as long as its records are left alone.** Before anything changes, you and
-> the AI tool save a copy of every record. The recommended way to switch only edits the two website
-> records, so your email records (MX, SPF, DKIM, DMARC) aren't touched at all. If someone suggests
-> moving your whole DNS to Vercel or another provider ("changing nameservers"), every email record has
-> to be copied over **first**, or your email stops. When in doubt, choose the two-record switch.
 
 ### How long the switch takes
 
@@ -266,7 +255,7 @@ You can. Because WordPress is still running and you saved every record:
   version, or WordPress keeps the new site's tags (Versions → the pre-launch version → Publish; path
   UNVERIFIED, check in the UI).
 - If you moved your whole DNS provider instead (changing nameservers), switching back can take up to
-  48 hours. Another reason to prefer the two-record switch.
+  48 hours.
 
 ## When to cancel your old hosting
 

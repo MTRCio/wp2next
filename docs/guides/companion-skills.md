@@ -14,7 +14,7 @@ You can install them during `wp2next init`, which asks first, or any time with t
 
 ## Do I need them?
 
-No. Every step of a migration works without them. They help in two places:
+No. They help in three places:
 
 - **While building:** the Sanity skills and two React skills give the assistant better patterns for
   content models, rich text and components. Worth installing.
@@ -68,9 +68,9 @@ reports:
   makes text read better for people; it is not a way to hide AI use (its own docs say AI detectors
   still flag most of its output).
 
-Before you've signed off that the new site matches the old one, review skills only report. They don't
-change anything you can see. After sign-off, `wp2next optimize` applies safe fixes and asks about
-anything that changes the look. See [Speeding up the finished site](#speeding-up-the-finished-site).
+Before you've signed off that the new site matches the old one, review skills only
+report. After sign-off, `wp2next optimize` applies safe fixes and asks about anything that changes
+the look. See [Speeding up the finished site](#speeding-up-the-finished-site).
 
 ## Install
 

@@ -44,7 +44,7 @@ It never claims rankings or AI citations will change; it says what was checked.
 
 | Argument | Effect |
 |---|---|
-| `parity` / `audit` / `aeo` / `fix` | The mode (default: `parity` before launch, `audit` after) |
+| `parity` / `audit` / `aeo` / `fix` | The mode |
 | `<url>` | One page (plus the home page; sitemap and robots checks still run) |
 | `all` | Every URL |
 | `--prelaunch` | The Next build is still noindex on purpose (before cutover); don't flag that |

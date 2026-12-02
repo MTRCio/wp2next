@@ -1,7 +1,5 @@
 # Forms, email and CRM
 
-> [!NOTE]
-> For people running migrations (freelancers, agencies, developers). Moving your own site? See the [plain-language version](../start/optional/forms-to-a-crm.md).
 
 Your WordPress site's contact forms are rebuilt on the new site. This page explains where the
 messages go and how to set up each service. You don't need to read the code.
@@ -19,7 +17,7 @@ message goes to one or more **destinations**, in this order:
    they fail, the visitor sees "please try again" and nothing else is sent, so trying again creates no
    duplicates.
 2. **CRMs (HubSpot, monday.com).** Copies made after the email. If a CRM copy fails, the visitor still
-   sees "thank you", the failure is written to the site's logs, and you still have the email.
+   sees "thank you" and the failure is written to the site's logs.
 
 You pick the destinations in the `migrate` interview. They are saved in `wp2next.json` as
 `forms.destinations`, for example `["resend", "hubspot"]`.
@@ -84,8 +82,9 @@ Resend sends the form emails from your own domain, so they don't land in spam.
 
 wp2next also needs two plain settings (not secret):
 
-- **From address** (`FORMS_FROM`): for example `Acme Website <forms@send.example.com>`. It must be on
-  the domain you verified (the subdomain itself, e.g. `forms@send.example.com`). The visitor's own address goes in "reply-to", so you can just hit Reply.
+- **From address** (`FORMS_FROM`): for example `Acme Website <forms@send.example.com>`. It must be
+  on the domain you verified (the subdomain itself). The visitor's own address goes in "reply-to",
+  so you can just hit Reply.
 - **Recipients** (`FORMS_TO`): who gets the emails, separated by commas. wp2next copies these from your
   WordPress form settings and shows them to you first.
 
@@ -184,8 +183,7 @@ Then tell wp2next:
 - **which group** new leads go to. It never uses the board's top group automatically, because that
   is often a hand-picked list. Different topics (for example "Sales" and "Support") can go to
   different groups;
-- **which columns** hold the email, phone, topic and message. Anything without a column still appears
-  in the item's update, so nothing is lost.
+- **which columns** hold the email, phone, topic and message.
 
 Status and dropdown columns only accept labels that already exist, unless the token's user may change
 the board. Long-text columns hold up to 2,000 characters; the full message is in the update.

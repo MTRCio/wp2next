@@ -130,7 +130,7 @@ it:
 | `/wp2next audit [page]` | Accessibility, performance and layout checks, saved as a report | No |
 | `/wp2next polish [page]` | Small refinements on a separate branch, for you to review and merge | Yes, kept separate |
 
-`polish` refines the current design. It doesn't redesign. In pixel mode it won't change the desktop
+`polish` doesn't redesign. In pixel mode it won't change the desktop
 layout without your approval.
 
 ## Other guides

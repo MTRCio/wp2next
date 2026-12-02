@@ -64,7 +64,7 @@ Prices and plan limits below were checked 2026-12. They change, so follow the li
 | `infisical` | `infisical` | Yes: 5 identities ([pricing](https://infisical.com/pricing)) | Built for developer secrets |
 | `keychain` | macOS `security` (built in) | Yes, free | **Mac only**; your own machine only. On Windows or Linux it stops with a clear error; pick another backend |
 | `vercel` | `vercel` CLI | Comes with Vercel | Values marked Secret can't be read back, so keep a copy somewhere |
-| `dotenv` | A plain file | Yes, free | Simplest and least safe; fine for a solo project on your own laptop. The free fallback on Windows |
+| `dotenv` | A plain file | Yes, free | Simplest and least safe; fine for a solo project on your own laptop |
 
 Not supported as their own backend: Dashlane, Proton Pass and LastPass. Their CLIs either can't save
 values from a script or aren't well maintained. Windows Credential Manager isn't supported either. If you use one of them, pick `vercel` or `dotenv` and keep
@@ -105,9 +105,8 @@ script as `secrets.py`.
 Secrets for one site are grouped under a namespace, `wp2next/<code>` by default (`secrets.namespace` in
 config). `<code>` is the short site code you pick in `migrate`.
 
-Values the live site needs (Sanity IDs, form settings, tokens) must also be in Vercel, because Vercel
-builds and runs the site. `push-vercel` does that copy for you; your store stays the master copy. If you
-chose `vercel` as your store, there is nothing to copy.
+`push-vercel` copies the values the live site needs (Sanity IDs, form settings, tokens) into Vercel;
+your store stays the master copy. If you chose `vercel` as your store, there is nothing to copy.
 
 Some stores need one extra setting per site, which `migrate` asks for: Keeper needs the record ID,
 Bitwarden the project ID, Doppler the project and config, Infisical the project and environment. These
@@ -244,7 +243,6 @@ Things to know ([docs](https://vercel.com/docs/cli/env), checked 2026-12):
   you. If you might need a value again (for local work, or to move hosts), keep a copy somewhere else.
 - The `--environment` option on `env add`, `list`, `remove` and `update` needs Vercel CLI 64.6.0 or
   later. Run `vercel --version` to check.
-- Never type `echo value | vercel env add ...`. That saves the value in your shell history.
 
 ### Plain `.env` files
 

@@ -327,7 +327,7 @@ The helper script behind it (`config.py show|get|set|validate`): [reference/scri
 
 ## doctor
 
-`init` ends with it. Run it again whenever something seems off:
+Run it whenever something seems off:
 
 ```
 wp2next doctor

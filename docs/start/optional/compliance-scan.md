@@ -2,9 +2,8 @@
 <!-- step: optional -->
 
 The compliance scan looks for gaps in your site's privacy pages, cookie banner, accessibility, form
-wording and security settings, then writes a report you can work through. It runs on your old
-WordPress copy, to see what's missing before you start, and on the new site, as a check before launch.
-We recommend it for every site.
+wording and security settings, then writes a report you can work through. We recommend it for every
+site.
 
 **Time:** a few minutes to start; it runs in the background while you keep working · **Cost:** free · **You need:** nothing extra; wp2next asks before adding the browser tools it uses to your project
 
@@ -22,7 +21,7 @@ We recommend it for every site.
 - **Right after launch**, on your real domain, because that's what visitors see.
 - **Any time** you change tracking, the cookie banner or forms.
 
-What it checks, in short: links to your privacy policy and other policy pages; whether the trackers the
+What it checks: links to your privacy policy and other policy pages; whether the trackers the
 site loads are named in the policy; whether the cookie banner really waits for consent; the browser's
 privacy signal (GPC); accessibility against WCAG 2.2 AA; consent wording near phone and email fields;
 security settings such as HTTPS; and an out-of-date copyright year. It adds extra checklist items for

@@ -1,7 +1,7 @@
 # Reference
 
-Look-up pages for people who already know what wp2next does and want the exact details: every
-command, every setting, every environment variable, every helper script. If you're new, start with
+Look-up pages for people who already know what wp2next does and want the exact details. If you're
+new, start with
 [Move my site](../start/README.md) or the [quick start](../guides/quick-start.md) instead.
 
 | Page | What's in it |

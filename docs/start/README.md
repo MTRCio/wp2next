@@ -1,22 +1,21 @@
 # Move my site
 
-This track is for site owners: you have a WordPress site and you want it moved to a modern setup
-that you own. You don't need to be a developer. You do need to copy a few commands into a terminal
-and answer an AI tool's questions. It works on a Mac or a Windows PC; every step shows the commands
-for both. We assume you use the Claude desktop app (its **Code** tab), the recommended tool, but the
-pages also cover Claude Code in a terminal, Codex and Cursor.
+This track is for site owners; you don't need to be a developer. You do need to copy a few commands
+into a terminal and answer an AI tool's questions. It works on a Mac or a Windows PC; every step
+shows the commands for both. We assume you use the Claude desktop app (its **Code** tab), the
+recommended tool, but the pages also cover Claude Code in a terminal, Codex and Cursor.
 
 wp2next is a free, open-source skill: a set of instructions an AI coding tool follows. The AI tool
 rebuilds your site with Next.js (the website code), Sanity (where you edit content, instead of the
 WordPress admin) and Vercel (hosting), with the code stored on GitHub. Every account is yours.
 
-The AI tool does the rebuild in 12 phases. It stops at each checkpoint, and it asks before it creates
+The rebuild runs in 12 phases. The AI tool stops at each checkpoint, and it asks before it creates
 anything that costs money or that other people can see.
 
 ## The seven steps
 
-Do these in order. You do steps 1 to 4 yourself, with these pages. The AI tool does steps 5 to 7: it
-asks the questions and waits for your yes, and these pages tell you what to expect.
+Do these in order. From step 5 the AI tool asks the questions and waits for your yes, and these
+pages tell you what to expect.
 
 <!-- table: rows -->
 
@@ -28,7 +27,7 @@ asks the questions and waits for your yes, and these pages tell you what to expe
 | [4. Copy your WordPress site](4-copy-your-wordpress-site.md) | Get a copy running in Local on your computer | 30 min to 2 hours |
 | [5. Save your settings (init)](5-run-init.md) | Answer about 15 questions to save your defaults | 20 min |
 | [6. Rebuild your site (migrate)](6-run-migrate.md) | Answer questions about your site, then approve each step of the rebuild. Most of the time goes here | Varies; see below |
-| [7. Go live](7-go-live.md) | Final checks, then point your domain at the new site, then wait for DNS (usually minutes to hours; up to 48 hours if the DNS provider changes) | A few hours |
+| [7. Go live](7-go-live.md) | Final checks, then point your domain at the new site, then wait for DNS | A few hours |
 
 If the AI tool stops partway, see [If it stops](if-it-stops.md).
 
@@ -41,7 +40,7 @@ line or two in [Optional extras](optional/README.md), so you can decide whether 
 
 ## What it costs
 
-wp2next itself is free (MIT license). The services the new site runs on are not all free: a business
+wp2next itself is free. The services the new site runs on are not all free: a business
 site needs at least two paid plans, the AI tool and hosting. Prices (checked 2026-12) change, so follow
 the links before you pay.
 

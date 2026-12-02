@@ -206,7 +206,7 @@ After launch, check each tool's live or realtime view the same way as GA4 (see t
 
 ## Search Console and Bing (whatever you chose above)
 
-Search Console has nothing to do with which analytics tool you use. It shows which searches bring people
+Search Console shows which searches bring people
 to the site, which pages Google has indexed and any problems it found. wp2next recommends it for every
 site (`tracking.searchConsole.google`), plus Bing Webmaster Tools (`tracking.searchConsole.bing`).
 Step-by-step: [Google tracking setup](google-tracking-setup.md#8-verify-the-domain-in-search-console).
@@ -287,9 +287,8 @@ pages, not only by loading one page, for the same reason.
 ## Consent
 
 Consent decides whether tags may set cookies before a visitor agrees. wp2next offers two setups
-(`tracking.consent` in config). This is general guidance, not legal advice. `wp2next compliance` checks
-what actually fires before and after consent ([compliance.md](compliance.md)). If the client has a lawyer
-or privacy advisor, ask them.
+(`tracking.consent` in config). `wp2next compliance` checks
+what actually fires before and after consent ([compliance.md](compliance.md)).
 
 ### US-only audience (`us-only`)
 

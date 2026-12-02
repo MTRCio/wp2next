@@ -92,11 +92,10 @@ you: suggested rewrites arrive in Studio as drafts for you to review
 - **WordPress:** wp2next only reads it. It works from a copy on your computer (in Local) and never
   changes your live site. The live site keeps serving visitors until the domain is switched at
   launch. wp2next doesn't cancel your WordPress hosting; when to do that is your decision.
-- **Email:** your email keeps working. The recommended switch changes only the two website records
-  and leaves the email records (MX, SPF, DKIM, DMARC) alone. See
+- **Email:** your email keeps working. See
   [Will my email break when I switch DNS?](#will-my-email-break-when-i-switch-dns)
 - **Domain:** it stays with you. At launch it is pointed at the new site on Vercel. wp2next asks
-  before every DNS change and never changes DNS without an explicit request.
+  before every DNS change.
 
 Delete the WordPress copy on your computer once the project is finished: it holds everything the
 live site holds ([guides/wordpress-into-local.md](guides/wordpress-into-local.md#privacy)).
@@ -108,7 +107,7 @@ Some things are **not covered yet**:
 
 - **Online shops (WooCommerce).** There is no playbook or phase for products, carts, checkout or
   orders, and wp2next deliberately never reads WooCommerce order tables.
-- **Membership sites and online courses (LMS plugins).** Not covered yet. Nothing in the process
+- **Membership sites and online courses (LMS plugins).** Nothing in the process
   handles logins, paid access or course progress.
 - **WordPress users and comments.** wp2next never reads user accounts, comments or stored form
   entries, for privacy reasons, so they don't move to the new site. Forms themselves are rebuilt
@@ -185,7 +184,7 @@ wp2next itself sends nothing without your yes.
   finished migration. The anonymous count sends the wp2next version, mode, builder type, a page-count
   range, your AI tool, the month and a random report number: no domain, names or other client
   details. You see the exact text first. It's posted as a GitHub issue, which shows the GitHub
-  account that posted it. Say no and nothing is sent
+  account that posted it
   ([guides/handoff.md](guides/handoff.md#counting-the-finished-migration)).
 - **Bug reports and playbook contributions** (`feedback`, `contribute`) are scrubbed of domains,
   names, IDs, paths, emails and phone numbers, shown to you, and sent only after a yes.
@@ -229,8 +228,7 @@ Not if the email records are left alone, and the recommended switch leaves them 
 
 Your domain's DNS holds separate records for the website and for email. Going live changes only the
 website records (the apex A record and the `www` CNAME) so they point at Vercel. The email records
-(MX, SPF, DKIM, DMARC) and any verification records stay exactly as they are, so Google Workspace,
-Microsoft 365 or whatever you use keeps working.
+(MX, SPF, DKIM, DMARC) and any verification records stay exactly as they are.
 
 Email is at risk in one case: moving the whole DNS to a new provider ("changing nameservers"). Then
 every email record must be copied to the new provider **before** the switch, or email stops. Before
