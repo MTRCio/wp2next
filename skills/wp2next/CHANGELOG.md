@@ -17,20 +17,6 @@ between that version and the installed one.
 
 ## [Unreleased]
 
-### Changed
-
-- **US English throughout.** The skill's references, scripts, docs and messages now use en-US
-  spelling (color, behavior, license, gray, canceled, ...). The brand schema's sign-off kind
-  `colour-change` is now `color-change`; the old value is still accepted.
-
-### Migration notes
-
-- Reference files that projects copy changed only in spelling of comments and messages:
-  `references/check-styles.mjs`, `references/brand/design-md.mjs` (the generated DESIGN.md color
-  heading is now spelled the US way, so run `pnpm brand` after copying it) and
-  `references/brand/brand.schema.json` (`color-change` added; `colour-change` still valid).
-  Nothing to change in a project's config or content.
-
 ## [2.0.0] - 2026-12-01
 
 First public release. 1.x was a single-file Claude Code skill: a fixed list of
@@ -271,6 +257,9 @@ anyone with a WordPress site can use it, with any of the main AI coding tools.
 
 ### Changed
 
+- **US English throughout.** The skill's references, scripts, docs and messages use en-US
+  spelling (color, behavior, license, gray, canceled, ...). The brand schema's sign-off kind is
+  `color-change`; the older spelling `colour-change` is still accepted.
 - **Next.js 16** replaces Next.js 15 as the target: `next@^16.4.6`, React 19.3,
   `typescript@^6`, next-sanity 13. Projects run on Node 24 (see Toolchain below).
   - Lint runs through the ESLint CLI with flat config (`next lint` is gone and `next build` no
