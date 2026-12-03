@@ -143,6 +143,27 @@ $PY "$C" set install.method plugin       # the value version.py method printed
 $PY "$C" validate --user-only
 ```
 
+## 5c. Impeccable (when `quality.useImpeccable` is true)
+
+`critique`, `audit`, `polish` and `facelift`, and the design checks in `migrate` phase 10, run on
+Impeccable, a separate skill by Paul Bakaus that wp2next does not install with itself. Do this step
+even when `companions.autoOffer` is `false`; skip it only when `quality.useImpeccable` is `false`.
+
+1. Detect it as in `references/impeccable.md` → "Detect it (doctor)". Installed and 4.4 or newer:
+   say so in one line and move on. Older: offer the update command from the same file.
+2. Missing: say plainly that those commands need it to work fully (without it they fall back to a
+   shorter built-in checklist), and that it is free and open source (Apache-2.0). Give the install
+   for `agent.primary` from `references/impeccable.md` → "Install" (Claude desktop app: the user adds
+   it through the app's own plugin screens; or `npx impeccable install` in a terminal, outside any
+   repo), plus the telemetry note from "Telemetry". Ask before running anything; one yes covers one
+   command. After an install, the AI tool has to be reloaded before it sees the skill.
+3. If the user says no, keep `quality.useImpeccable` true only if they want to be asked again when a
+   command needs it; otherwise set it to `false` so every command uses the fallback without asking:
+
+```bash
+$PY "$C" set quality.useImpeccable false
+```
+
 ## 6. Run doctor
 
 Run `references/commands/doctor.md` with the new config. If doctor finds missing tools, list them
@@ -159,7 +180,7 @@ app has to be quit and reopened before it sees a new PATH.
 Tell the user, in three lines or fewer:
 - where the config lives (`config.py path`) and that `wp2next init` can be re-run any time;
 - the doctor summary (ok / to fix), the wp2next version and install method;
-- which companion skills were installed (and that `doctor` re-checks them);
+- which companion skills were installed, and whether Impeccable is installed (`doctor` re-checks both);
 - the next step: `wp2next migrate <site>` (or `wp2next help`).
 
 `init` saves defaults only. Per-site answers are asked by `migrate` and saved to that site's

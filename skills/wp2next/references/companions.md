@@ -53,7 +53,7 @@ desktop app routes. Human guide: `docs/guides/companion-skills.md`.
 - **Every subagent or second-session brief that loads a companion** must include the override
   block in section 4, verbatim.
 - **Telemetry and hooks.** Tell the user before installing anything that adds hooks or telemetry
-  (Vercel plugin: section 5).
+  (Vercel plugin: section 5; Impeccable: `references/impeccable.md`).
 
 ## 2. The companion table
 
@@ -82,6 +82,31 @@ Version notes: `/_next/mcp`, `next-dev-loop` and the cache-components skills nee
 project built by wp2next 1.x is on Next 15: run `wp2next upgrade` first, or skip them.
 `next-dev-loop` also needs `vercel-labs/agent-browser`. The Humanizer plugin needs Claude Code
 2.1.142 or newer; on older versions use its skills-CLI route.
+
+### Impeccable (design dependency, tracked separately)
+
+wp2next's most-used companion, with its own reference: `references/impeccable.md` (detection,
+per-agent install, telemetry, hooks, files, the commands wp2next calls). Summary:
+
+- **Source:** pbakaus/impeccable, created by Paul Bakaus (https://www.paulbakaus.com), Apache-2.0,
+  docs https://impeccable.style/docs/. It started from Anthropic's frontend-design skill.
+  Independent project, not made by or affiliated with MTRC or wp2next. When a report or summary
+  carries its findings, name Impeccable as the source.
+- **Config:** `quality.useImpeccable` (asked in `init`'s Quality question,
+  `references/interview.md`), not `companions.installed` and not the section 3 bundles. `false` =
+  don't suggest it; use the fallbacks.
+- **Install:** `npx impeccable install` outside a repo, `pnpm dlx impeccable install` inside one.
+  Same yes-first rule as section 1.
+- **When wp2next loads it:** `critique` (report), `audit` (report + deterministic detector),
+  `polish` (isolated branch, diff for review), `facelift` end to end (`init`, `document`, critique
+  and audit, optional `shape`, redesign, then `polish`, `harden`, `adapt`, `optimize`), `migrate`
+  phase 10 (critique and audit as side processes); `doctor` detects it and checks its version.
+- **Gate:** `critique` and `audit` never change code. In pixel mode, any desktop change from
+  `polish` is a departure needing approval; `facelift` needs the user's approval of the new
+  direction before any code changes. Section 4 rules and wp2next process rules (tokens only, no
+  inline styles, shared components) beat its suggestions.
+- **Missing:** every sub-command that uses it has a fallback checklist
+  (`references/commands/<cmd>.md`).
 
 ### Install commands
 
@@ -183,6 +208,8 @@ Ask once (multiSelect), recommendation first:
    `next-devtools-mcp`.
 6. **Browser checks:** `playwright`.
 7. None.
+
+Impeccable is not in this list: the Quality question offers it (section 2, Impeccable).
 
 ## 4. Overrides: wp2next rules beat companion advice
 
@@ -287,4 +314,6 @@ https://github.com/microsoft/playwright-cli · https://github.com/vercel-labs/sk
 https://code.claude.com/docs/en/plugin-marketplaces · https://code.claude.com/docs/en/desktop ·
 https://code.claude.com/docs/en/plugins/install · https://claude.com/docs/plugins/overview ·
 https://github.com/googleanalytics/google-analytics-mcp · https://github.com/resend/resend-skills ·
-https://resend.com/docs/mcp-server · https://github.com/blader/humanizer
+https://resend.com/docs/mcp-server · https://github.com/blader/humanizer ·
+https://github.com/pbakaus/impeccable · https://impeccable.style/docs/ ·
+https://www.paulbakaus.com · https://github.com/anthropics/skills/tree/main/skills/frontend-design

@@ -160,6 +160,10 @@ commands, or click **+** next to the message box and choose **Slash commands**.
 5. **Pick companion skills, if you want them.** The AI tool offers a few extra skills from Sanity,
    Vercel, Next.js and Playwright that help with parts of the job. It installs only the ones you pick,
    and asks before each install. The recommended ones are a safe choice.
+   If you kept the recommended quality checks, it also offers to install
+   [Impeccable](../guides/companion-skills.md#impeccable-design-reviews-and-redesigns), the free
+   design skill that the design reviews and the new-design option run on. Say yes: without it those
+   commands fall back to a shorter checklist. Restart your AI tool after it installs.
 
 6. **Read the check-up.** `init` finishes by running `doctor`, which checks your tools, logins and
    wp2next version. It changes nothing. Fix anything it reports (each problem comes with a fix), then

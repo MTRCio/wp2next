@@ -236,7 +236,7 @@ None is required. `wp2next init` offers them and installs only the ones you pick
 when to use each one, and its own rules win when advice disagrees. Before parity sign-off only a
 few are allowed to change code. See [guides/companion-skills.md](guides/companion-skills.md).
 
-Related: [Skill](#skill), [impeccable](#impeccable), [Parity](#parity)
+Related: [Skill](#skill), [Impeccable](#impeccable), [Parity](#parity)
 Aliases: companion skills, companions
 
 ## Compliance scan
@@ -512,10 +512,10 @@ Aliases: WordPress export, database export
 The migration mode that keeps your content, pages and URLs but gives the site a new visual design.
 
 It takes longer than pixel or faithful mode, because it needs design decisions and the client's
-approval before the build. It uses the impeccable design skill. See
+approval before the build. It uses the Impeccable design skill. See
 [guides/facelift.md](guides/facelift.md).
 
-Related: [Faithful mode](#faithful-mode), [Parity](#parity), [impeccable](#impeccable)
+Related: [Faithful mode](#faithful-mode), [Parity](#parity), [Impeccable](#impeccable)
 Aliases: facelift
 
 ## Faithful mode
@@ -707,15 +707,35 @@ See [guides/forms-and-crm.md](guides/forms-and-crm.md#hubspot).
 Related: [CRM](#crm), [Resend](#resend)
 Aliases: HubSpot CRM
 
-## impeccable
+## Impeccable
 
-A free, open-source design skill for AI coding agents. wp2next uses it for design reviews, accessibility audits, polish and facelifts.
+A free, open-source design skill for AI tools, made by Paul Bakaus. wp2next uses it for design reviews, audits, polish and facelifts.
 
-It's optional unless you want `critique`, `audit`, `polish` or a facelift. Source:
-[github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0).
+Creator: [Paul Bakaus](https://www.paulbakaus.com). Source:
+[github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable); docs:
+[impeccable.style/docs](https://impeccable.style/docs/). It's licensed under Apache-2.0 and started
+from Anthropic's
+[frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design). It's
+an independent project, not made by or affiliated with MTRC or wp2next; wp2next uses it as a
+companion skill (checked 2026-12).
+
+Where wp2next uses it:
+
+- `wp2next critique` and `wp2next audit` run its critique and audit as side processes and write a
+  report; `audit` also runs its automatic detector first. Neither changes code.
+- `wp2next polish` runs its polish pass on a separate branch and gives you a diff to review.
+- `wp2next facelift` is built on it from start to finish: `PRODUCT.md`, `apps/web/DESIGN.md`, the
+  baseline reviews, the new direction, and the finishing passes.
+- `wp2next migrate` runs its critique and audit in phase 10.
+- `wp2next doctor` checks that it's installed and up to date, and the `init` interview asks whether
+  to use it (`quality.useImpeccable`).
+
+It's optional: each of these has a built-in checklist when Impeccable is missing or switched off,
+and wp2next's own build rules win over its suggestions. Install and privacy notes:
+[Impeccable in the companion skills guide](guides/companion-skills.md#impeccable-design-reviews-and-redesigns).
 
 Related: [Companion skill](#companion-skill), [Facelift mode](#facelift-mode)
-Aliases: Impeccable
+Case: exact
 
 ## Key event
 

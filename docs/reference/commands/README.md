@@ -58,7 +58,7 @@ deployment, a GitHub issue, DNS) always waits for your yes, one action at a time
 | Command | What it does | Changes code |
 |---|---|---|
 | [`init`](init.md) | Saves your default answers (accounts, plans, secret store, tracking, mode), offers companion skills, then runs `doctor` | No (writes your user config) |
-| [`doctor`](doctor.md) | Checks tools, versions, logins, MCP servers, companion skills and the wp2next install, and tells you how to fix what's missing | No |
+| [`doctor`](doctor.md) | Checks tools, versions, logins, MCP servers, companion skills (Impeccable included) and the wp2next install, and tells you how to fix what's missing | No |
 
 ### Build the site
 
@@ -74,12 +74,18 @@ deployment, a GitHub issue, DNS) always waits for your yes, one action at a time
 
 ### Design and quality
 
+`critique`, `audit` and `polish` run [Impeccable](https://github.com/pbakaus/impeccable), an
+open-source design skill by [Paul Bakaus](https://www.paulbakaus.com), and `facelift` is built on it.
+It's an independent companion skill, optional: each command has a built-in checklist when it's
+missing. More in [Impeccable in the companion skills
+guide](../../guides/companion-skills.md#impeccable-design-reviews-and-redesigns).
+
 | Command | What it does | Changes code |
 |---|---|---|
-| [`critique`](critique.md) | Design and UX review (impeccable) as a side process, with a report | No |
-| [`audit`](audit.md) | Accessibility, performance and responsive audit (impeccable) as a side process, with a report | No |
-| [`polish`](polish.md) | Final design fixes on a separate branch; you review the diff | Yes, on a branch |
-| [`facelift`](facelift.md) | A new visual design that keeps content, URLs, SEO, forms and tracking | Yes, on a branch |
+| [`critique`](critique.md) | Design and UX review (Impeccable) as a side process, with a report | No |
+| [`audit`](audit.md) | Accessibility, performance and responsive audit (Impeccable) as a side process, with a report | No |
+| [`polish`](polish.md) | Final design fixes (Impeccable) on a separate branch; you review the diff | Yes, on a branch |
+| [`facelift`](facelift.md) | A new visual design (Impeccable) that keeps content, URLs, SEO, forms and tracking | Yes, on a branch |
 | [`optimize`](optimize.md) | Companion reviews (performance, accessibility, SEO), site structure, redirects and structured content, with Lighthouse before and after | Yes, on a branch; gated on parity sign-off |
 
 ### Keep wp2next up to date

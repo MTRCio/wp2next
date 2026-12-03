@@ -22,10 +22,21 @@ between that version and the installed one.
 - **`contribute` fills in the new pull request checklist.** It names the AI tool it ran in and
   ticks "I have read every line of the diff" only after the user confirms they read it, as
   CONTRIBUTING.md now asks of AI-assisted contributions.
+- **`references/companions.md` lists Impeccable.** A new entry names its creator (Paul Bakaus),
+  license and source, says where wp2next uses it (`critique`, `audit`, `polish`, `facelift`,
+  `migrate` phase 10, `doctor`, `init`), points to `references/impeccable.md` for detail, and tells
+  the agent to name Impeccable as the source when a report or summary carries its findings.
+
+- **`init` offers to install Impeccable.** When `quality.useImpeccable` is on (the recommended
+  answer), `init` now checks for Impeccable and, if it's missing or older than 4.4, offers the
+  install or update for your AI tool. Before, nothing installed it, so `critique`, `audit`,
+  `polish`, `facelift` and phase 10 found it missing at first use. Saying no can set
+  `quality.useImpeccable` to `false`, so those commands use their built-in checklists without asking.
 
 ### Migration notes
 
-None.
+None. To get the offer on an existing install, re-run `wp2next init`, or run `wp2next doctor`,
+which already reports a missing Impeccable with its install command.
 
 ## [2.0.0] - 2026-12-01
 

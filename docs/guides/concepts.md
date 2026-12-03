@@ -149,8 +149,14 @@ wp2next decides when each one is loaded, and **wp2next's rules win** where a com
 conflicts. Nothing is installed without your yes, one command at a time. Details, install commands per
 agent and privacy notes: [companion-skills.md](companion-skills.md).
 
-impeccable is separate: it powers `critique`, `audit`, `polish` and design work in `facelift`, and
-is switched on by `quality.useImpeccable`.
+**Impeccable** gets its own switch. It's the design skill by [Paul
+Bakaus](https://www.paulbakaus.com)
+([github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0), an independent
+project wp2next relies on more than any other companion. It powers `critique`, `audit` and `polish`,
+carries `facelift` from start to finish, and runs critique and audit in `migrate` phase 10.
+`quality.useImpeccable` turns it on or off; when it's off or missing, each of those steps uses a
+built-in checklist instead. Where and how wp2next calls it: [Impeccable in the companion skills
+guide](companion-skills.md#impeccable-design-reviews-and-redesigns).
 
 ## Playbooks
 

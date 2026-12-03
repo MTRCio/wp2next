@@ -9,6 +9,13 @@ wp2next lays out the sites it builds (`apps/web` plus `packages/*`; the brand so
 `packages/brand`). It is not part of the skill: `npx skills add` only installs `skills/wp2next/`.
 Design and copy: [`PRODUCT.md`](PRODUCT.md), [`DESIGN.md`](DESIGN.md).
 
+The site's design was developed and reviewed with [Impeccable](https://impeccable.style), the
+design skill by [Paul Bakaus](https://www.paulbakaus.com) (Apache-2.0,
+[repo](https://github.com/pbakaus/impeccable)), through its critique, audit and polish passes.
+`PRODUCT.md`, `DESIGN.md` and `.impeccable/` are the files it reads and writes. It is an independent
+project, not affiliated with MTRC or wp2next. How wp2next itself uses it:
+[README](../../README.md#optional-impeccable).
+
 ## Routes
 
 | Route | What it is |

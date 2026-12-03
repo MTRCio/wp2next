@@ -4,17 +4,18 @@
 > For people running migrations (freelancers, agencies, developers). Moving your own site? Start with [Move my site](../start/README.md).
 
 wp2next works on its own. **Companion skills** are optional add-ons, made by Sanity, Vercel, the
-Next.js team, Microsoft, Resend and others, that give your AI assistant extra know-how for parts of
-the job: modeling content in Sanity, writing fast React, deploying to Vercel, sending form emails,
-editing copy, reviewing a finished site. wp2next decides
-when to use each one, and its own rules win when the advice disagrees.
+Next.js team, Microsoft, Resend, Paul Bakaus (Impeccable) and others, that give your AI assistant
+extra know-how for parts of the job: modeling content in Sanity, writing fast React, deploying to
+Vercel, sending form emails, editing copy, reviewing and redesigning a site's look, reviewing a
+finished site. wp2next decides when to use each one, and its own rules win when the advice
+disagrees.
 
 You can install them during `wp2next init`, which asks first, or any time with the commands below.
 `wp2next doctor` shows which ones you have.
 
 ## Do I need them?
 
-No. They help in three places:
+No. They help in four places:
 
 - **While building:** the Sanity skills and two React skills give the assistant better patterns for
   content models, rich text and components. Worth installing.
@@ -23,6 +24,8 @@ No. They help in three places:
 - **For forms and copy:** the Resend skills help set up form emails (Resend is wp2next's default way
   to send form submissions), and Humanizer edits text that wp2next writes for you in
   `wp2next content` so it reads like a person wrote it.
+- **For design:** Impeccable runs wp2next's design reviews and redesigns (`critique`, `audit`,
+  `polish`, `facelift`). See [Impeccable](#impeccable-design-reviews-and-redesigns) below.
 
 ## What each one does
 
@@ -39,9 +42,41 @@ No. They help in three places:
 | Next.js DevTools MCP | Next.js team | Lets the assistant read errors and routes from the running dev server | Debugging |
 | Resend skills (plugin includes Resend's MCP server) | Resend | Sending email from the contact form, sending-domain setup, email best practices | Building forms, going live, handing over |
 | Humanizer | Independent (open source, MIT) | Removes typical AI-writing patterns from text without changing what it says | `wp2next content` (rewrites, alt text, meta descriptions, FAQs) |
+| Impeccable | Paul Bakaus (independent, open source, Apache-2.0) | Design and usability critique, accessibility and layout audits, polish, full redesigns | `critique`, `audit`, `polish`, `facelift`, migration phase 10 |
 
 Some of the Next.js tools need Next.js 16. Sites built with wp2next 1.x use Next.js 15; run
 `wp2next upgrade` first (see [updating.md](updating.md)).
+
+### Impeccable (design reviews and redesigns)
+
+Impeccable is a design skill for AI coding assistants created by
+[Paul Bakaus](https://www.paulbakaus.com). It is open source under the Apache-2.0 license
+([github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable), docs at
+[impeccable.style](https://impeccable.style/docs/)) and started from Anthropic's
+[frontend-design skill](https://github.com/anthropics/skills/tree/main/skills/frontend-design).
+It is an independent project, not made by or affiliated with MTRC or wp2next. (checked 2026-12)
+
+It is the companion wp2next calls on most: four sub-commands and one migration phase are built on
+it. wp2next's own website, wp2next.mtrc.io, was designed and reviewed with Impeccable's critique,
+audit and polish.
+
+| wp2next command | What Impeccable does | Changes code? |
+|---|---|---|
+| `wp2next critique [page]` | Runs Impeccable's critique on the side and saves a design and usability report | No |
+| `wp2next audit [page]` | Runs Impeccable's audit (accessibility, performance, theming, responsive layout, anti-patterns), plus its rule-based detector as a quick check | No |
+| `wp2next polish [page]` | Runs Impeccable's polish on a separate branch and gives you the diff to review | Yes, on its own branch |
+| `wp2next facelift` | The whole redesign: `init` writes `PRODUCT.md`, `document` writes `DESIGN.md`, critique and audit score the current site, `shape` suggests a direction (optional), then the redesign, then `polish`, `harden`, `adapt` and `optimize` | Yes |
+| `wp2next migrate`, phase 10 (mobile and quality) | Runs critique and audit on the side | No |
+| `wp2next doctor` | Checks that Impeccable is installed and up to date, prints the install command for your AI tool, and mentions its telemetry and design hook | No |
+| `wp2next init` | The Quality question asks whether to use Impeccable; the recommended answer includes it | No |
+
+Impeccable writes `PRODUCT.md`, `DESIGN.md` (`apps/web/DESIGN.md` in a wp2next project) and files
+in `.impeccable/`. wp2next adds its own reports in `.impeccable/reports/`.
+
+It's optional. If it isn't installed, or you said no in `init` (`quality.useImpeccable` is
+`false`), each of these commands uses wp2next's built-in checklist instead. Its suggestions also go
+through wp2next's process rules: design tokens only, no inline styles, shared components, and in
+pixel mode no desktop change without your approval.
 
 ## Why wp2next sometimes says no to their advice
 
@@ -170,6 +205,18 @@ from the list it shows.
 
 Full table with every command: the skill's own `references/companions.md`.
 
+### Impeccable (any AI tool)
+
+Impeccable has its own installer, which asks whether to install for one project or for all of them:
+
+```bash
+npx impeccable install            # outside a project
+pnpm dlx impeccable install       # from inside a wp2next project
+```
+
+Claude Code plugin and Codex hook steps: [Facelift: What you need](facelift.md#what-you-need).
+Every other tool: [Impeccable's docs](https://impeccable.style/docs/).
+
 ## Privacy notes
 
 - The **Vercel plugin** runs a small check at the start of each session and sends usage telemetry
@@ -185,6 +232,11 @@ Full table with every command: the skill's own `references/companions.md`.
   ([Resend MCP docs](https://resend.com/docs/mcp-server), checked 2026-12)
 - **Humanizer** is a set of written instructions for the assistant; it doesn't send your text anywhere
   on its own. ([source](https://github.com/blader/humanizer), checked 2026-12)
+- **Impeccable** has telemetry on by default: it anonymously records which design directions were
+  shown and which one was picked. Turn it off with `npx impeccable telemetry off` (or
+  `pnpm dlx impeccable telemetry off` in a project), or set `DO_NOT_TRACK=1`. Its installer also
+  offers a design hook that runs its detector after UI edits; `/impeccable hooks off` turns it off.
+  ([Impeccable docs](https://impeccable.style/docs/), checked 2026-12)
 - None of these need your passwords or keys in the chat. If one asks you to paste a token, don't.
 
 ## Speeding up the finished site
@@ -217,6 +269,7 @@ organized and linked), `redirects` (old WordPress addresses still reach the righ
 - Claude Code plugins: `claude plugin update <name>@<marketplace>` in a terminal, then
   `/reload-plugins` in the chat; or `/plugin` → Installed in the chat.
 - `vercel-cli` skill: run `vercel setup skills` again.
+- Impeccable: `npx impeccable update` (`pnpm dlx impeccable update` in a project).
 - Uninstalling wp2next leaves companion skills alone unless you ask.
 
 ## Sources (checked 2026-12)
@@ -231,3 +284,6 @@ organized and linked), `redirects` (old WordPress addresses still reach the righ
 - Claude Code plugin commands: <https://code.claude.com/docs/en/plugin-marketplaces>
 - Resend skills and MCP: <https://github.com/resend/resend-skills>, <https://resend.com/docs/mcp-server>
 - Humanizer: <https://github.com/blader/humanizer>
+- Impeccable: <https://github.com/pbakaus/impeccable>, <https://impeccable.style/docs/>; author
+  <https://www.paulbakaus.com>; based on Anthropic's frontend-design skill
+  <https://github.com/anthropics/skills/tree/main/skills/frontend-design>
