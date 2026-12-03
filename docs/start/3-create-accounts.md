@@ -31,7 +31,10 @@ your AI tool always asks before it creates anything inside them.
    most small business sites: up to 20 people, 10,000 documents, public content. Choose Growth
    ($15 per editor a month) only if you need editors who can't change settings, private content, or
    no risk of a monthly limit pausing your content ([pricing](https://www.sanity.io/pricing), checked
-   2026-12). You don't need to create a project: the AI tool does that later.
+   2026-12). You don't need to create a project: the AI tool does that later. Sign up at sanity.io
+   rather than adding Sanity through the Vercel Marketplace: removing a Marketplace install deletes
+   the content, and the Studio still needs settings it doesn't create
+   ([why](../guides/accounts-and-plans.md#sanity-through-the-vercel-marketplace)).
 
 4. **Resend (usually free).** Sign up directly at [resend.com](https://resend.com). The Free plan
    sends 100 emails a day and 3,000 a month, which is plenty for a contact form
