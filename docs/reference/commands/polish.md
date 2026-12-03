@@ -10,6 +10,13 @@ A final refinement pass on a separate branch; you review the diff and choose wha
 | Reads | The latest critique and audit reports for the target, the site, `wp2next.json` (`mode`, `breakpoint`) |
 | Writes | Commits on the polish branch, `.impeccable/reports/<date>-polish-<target>.md`; after merging, departure entries in `CLAUDE.md` and `wp2next.json` |
 
+**Powered by Impeccable.** This command runs the polish pass from
+[Impeccable](https://github.com/pbakaus/impeccable), a free, open-source (Apache-2.0) design skill
+by [Paul Bakaus](https://www.paulbakaus.com). It's an independent project, not made by or affiliated
+with MTRC or wp2next; wp2next uses it as a companion skill. Where else wp2next uses it, and how
+to install it: [Impeccable in the companion skills
+guide](../../guides/companion-skills.md#impeccable-design-reviews-and-redesigns).
+
 ## What it does
 
 Polish refines; it never redesigns (that's [`facelift`](facelift.md)). It works from the backlog of
@@ -18,8 +25,9 @@ run a critique first.
 
 1. **Checks first:** a clean git tree (it asks you to commit or stash; it never stashes for you), and
    lint and typecheck passing, so later failures belong to polish.
-2. **Runs impeccable's polish on the branch** as a side process (a worktree subagent in Claude Code,
-   a second session in a worktree for Codex or Cursor, or inline on the branch).
+2. **Runs Impeccable's `polish` on the branch** as a side process (a worktree subagent in Claude
+   Code, a second session in a worktree for Codex or Cursor, or inline on the branch). Impeccable
+   refines spacing, type, states and details inside the current look, working through the backlog.
 3. **Pixel-mode guard:** in `pixel` mode it may change only layouts below the desktop breakpoint, plus
    items you already approved. Any other desktop change is listed as "proposed, not applied".
 4. **Reviews the result itself:** reads the diff, rejects any change that touches copy, URLs,
@@ -30,9 +38,10 @@ run a critique first.
    and asks: merge all, some (by commit) or none.
 6. Merges what you approved, records desktop changes as departures, and cleans up after you agree.
 
-**Without impeccable** it uses a built-in checklist inside the current look: spacing rhythm, type
-steps, hover/focus/active/disabled states, form loading and success states, alignment, image crops,
-reduced motion, edge cases (long words, empty fields, 1 vs 20 items), touch targets.
+**Without Impeccable** (not installed, or `quality.useImpeccable` is `false`) it uses a built-in
+checklist inside the current look: spacing rhythm, type steps, hover/focus/active/disabled states,
+form loading and success states, alignment, image crops, reduced motion, edge cases (long words,
+empty fields, 1 vs 20 items), touch targets.
 
 ## Arguments and options
 
@@ -69,4 +78,5 @@ $wp2next polish
 
 - [`critique`](critique.md) and [`audit`](audit.md) feed it · [`facelift`](facelift.md) for a new look
 - [Concepts](../../guides/concepts.md): departures and the parity gate
+- [Companion skills: Impeccable](../../guides/companion-skills.md#impeccable-design-reviews-and-redesigns)
 - Agent instructions: [`references/commands/polish.md`](../../../skills/wp2next/references/commands/polish.md)

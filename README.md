@@ -41,8 +41,9 @@ Everything else: [docs/](docs/README.md).
 - **Lighthouse before and after**: the WordPress site is measured first, so the new site can be shown
   to be at least as fast and accessible
 - **Companion skills, used safely**: Sanity, Vercel, Next.js and Playwright skills are offered at
-  `init` and loaded at the right moment; anything that would change the look waits until you sign off
-  parity ([guide](docs/guides/companion-skills.md))
+  `init` and loaded at the right moment; anything that would change the look waits until you sign
+  off parity ([guide](docs/guides/companion-skills.md)). [Impeccable](#optional-impeccable) runs the
+  design reviews and redesigns.
 - **Playbooks per page builder**: Gutenberg, PHP-template themes and block themes are covered; Elementor,
   Divi, WPBakery and others have starter playbooks that grow as people contribute
 
@@ -71,8 +72,8 @@ Everything else: [docs/](docs/README.md).
 
 | Command | What it does | Changes code? |
 |---|---|---|
-| `critique [page]` | Design and UX review with impeccable, run on the side → report | No |
-| `audit [page]` | Accessibility, performance and responsive checks with impeccable → report | No |
+| `critique [page]` | Design and UX review with Impeccable, run on the side → report | No |
+| `audit [page]` | Accessibility, performance and responsive checks with Impeccable → report | No |
 | `polish [page]` | Final design fixes on a separate branch, returned as a diff for you to review | Yes, on a branch |
 | `facelift [page]` | New visual design; keeps content, page structure, URLs, SEO, forms and tracking | Yes |
 | `optimize [all\|ia\|redirects\|structure\|area]` | Runs companion review skills (performance, accessibility, SEO) with Lighthouse before and after. `ia`: site structure, orphan and deep pages, menus vs traffic. `redirects`: legacy WordPress URLs, chains and loops, Search Console 404s. `structure`: proposes Sanity document types for repeated content (team, locations, services, FAQs). Before parity is signed off it only reports or applies fixes that don't change the look; design, structure and URL changes need your approval | Yes, verified by a parity re-run |
@@ -209,7 +210,7 @@ The docs have two tracks with the same facts at different depths. Index: [docs/R
 | [Windows](docs/guides/windows.md) | Native Windows setup (recommended) and the WSL2 path for agencies; what works where |
 | [Accounts and plans](docs/guides/accounts-and-plans.md) | GitHub, Vercel, Sanity, Resend, HubSpot and monday.com: which plan, and who should own what |
 | [MCP servers and CLIs](docs/guides/mcp-and-cli.md) | Vercel, Sanity, GitHub and Resend tools, form keys, Lighthouse: install, log in, verify |
-| [Companion skills](docs/guides/companion-skills.md) | Sanity, Vercel, Next.js and Playwright skills: which to install, and when wp2next uses them |
+| [Companion skills](docs/guides/companion-skills.md) | Impeccable, Sanity, Vercel, Next.js and Playwright skills: which to install, and when wp2next uses them |
 | [Secrets](docs/guides/secrets.md) | Choosing and setting up a password manager or secret store |
 | [Forms, email and CRM](docs/guides/forms-and-crm.md) | Resend (domain, DNS, key), HubSpot service keys, monday.com tokens and IDs, testing, handoff |
 | [Content](docs/guides/content.md) | Content audit, voice guide, rewrites as Sanity drafts, the Humanizer companion |
@@ -275,12 +276,39 @@ sharing playbooks, sending changes).
   ([Windows guide](docs/guides/windows.md)). Linux works with the same commands as macOS. wp2next is
   developed on macOS; the Windows path is newer and hasn't been through a full real migration yet.
 
-### Optional: impeccable
+### Optional: Impeccable
 
-[impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0, by Paul Bakaus) is a design skill
-for coding agents. wp2next uses it for `critique`, `audit`, `polish` and `facelift`. Everything else
-works without it. `wp2next doctor` detects it and prints the install command for your agent. Its
-telemetry is on by default; [docs/guides/facelift.md](docs/guides/facelift.md) explains how to turn it off.
+[Impeccable](https://impeccable.style) is a companion skill, and wp2next's design and quality work
+leans on it more than on any other. It is a design skill for coding agents created by
+[Paul Bakaus](https://www.paulbakaus.com), licensed Apache-2.0
+([repo](https://github.com/pbakaus/impeccable), [docs](https://impeccable.style/docs/)). It started
+from Anthropic's [frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design)
+skill. It is an independent project, not made by or affiliated with MTRC or wp2next. Install it with
+`npx impeccable install` (inside a repo, `pnpm dlx impeccable install`).
+
+Where wp2next uses it:
+
+- `critique` runs Impeccable's critique on the side and writes a report; no code changes.
+- `audit` runs its audit (accessibility, performance, theming, responsive, anti-patterns) plus its
+  deterministic detector as a cheap gate; no code changes.
+- `polish` runs its polish on a separate branch and returns a diff for you to review.
+- `facelift` is built on it end to end: `init` (`PRODUCT.md`), `document` (`DESIGN.md`), critique
+  and audit, an optional `shape`, the redesign, then polish, harden, adapt and optimize.
+- `migrate` phase 10 (mobile and quality) runs critique and audit on the side, unless
+  `quality.useImpeccable` is false.
+- `doctor` detects it, checks its version, prints the install command for your AI tool, and mentions
+  its telemetry and design hook. The `init` interview asks whether to use it.
+- It writes `PRODUCT.md`, `DESIGN.md` (`apps/web/DESIGN.md` in a wp2next project) and `.impeccable/`
+  files; wp2next adds `.impeccable/reports/`.
+
+It is optional: each of these commands has a built-in fallback checklist, and wp2next's own process
+rules (tokens only, no inline styles, shared components, approval for any pixel-parity departure)
+win over its suggestions. Its telemetry is on by default and anonymous (which design directions were
+shown and picked); turn it off with `npx impeccable telemetry off` or `DO_NOT_TRACK=1`. Its installer
+also offers a design hook that runs the detector after UI edits (checked 2026-12,
+[docs](https://impeccable.style/docs/)). More:
+[companion skills](docs/guides/companion-skills.md#impeccable-design-reviews-and-redesigns) and the
+[facelift guide](docs/guides/facelift.md).
 
 ## Layout
 
@@ -346,9 +374,26 @@ reports and the showcase.
 Keep `SKILL.md` under 450 lines; put detail in `references/`. Facts that change, such as prices, plan
 limits and version requirements, get a "(checked YYYY-MM)" note and a source link in the guides.
 
+## Acknowledgments
+
+- **[Impeccable](#optional-impeccable)** by Paul Bakaus: wp2next's design and quality commands run
+  on it, and the wp2next website was designed and reviewed with it.
+- **The stack wp2next builds on:** [Next.js](https://nextjs.org), [React](https://react.dev),
+  [Tailwind CSS](https://tailwindcss.com), [Sanity](https://www.sanity.io),
+  [Vercel](https://vercel.com), [Playwright](https://playwright.dev),
+  [Lighthouse](https://github.com/GoogleChrome/lighthouse), axe-core
+  ([`@axe-core/playwright`](https://github.com/dequelabs/axe-core-npm)), [Resend](https://resend.com)
+  and [Local](https://localwp.com/).
+- **Companion skills** from Sanity, Vercel, Microsoft (Playwright), the Next.js team and Resend, plus
+  [Humanizer](https://github.com/blader/humanizer) (MIT), and the cross-agent installer
+  [`skills`](https://github.com/vercel-labs/skills). Details:
+  [companion skills](docs/guides/companion-skills.md).
+
+Each project keeps its own license and trademarks; naming them here implies no endorsement.
+
 ## License
 
-[MIT](LICENSE), copyright MTRC LLC. impeccable, if you install it, is licensed separately under Apache-2.0.
+[MIT](LICENSE), copyright MTRC LLC. Impeccable, if you install it, is licensed separately under Apache-2.0.
 
 WordPress is a trademark of the WordPress Foundation. wp2next is an independent open-source project and
 isn't affiliated with or endorsed by the WordPress Foundation, Automattic or Vercel.

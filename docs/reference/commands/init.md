@@ -6,7 +6,7 @@ Saves your default answers once (accounts, plans, secret store, tracking, mode),
 |---|---|
 | Synopsis | `wp2next init [<batch> \| --reset]` (Claude desktop and Claude Code plugin: `/wp2next:init`; Codex: `$wp2next init`; Cursor: `/wp2next init`) |
 | Changes code | No. It writes one settings file and nothing else |
-| Touches outside services | No account is created or changed. If you pick companion skills, it shows each install command and asks before running it (one yes per command) |
+| Touches outside services | No account is created or changed. If you pick companion skills or Impeccable, it shows each install command and asks before running it (one yes per command) |
 | Reads | Your GitHub and Vercel logins and teams (if `gh` and `vercel` are logged in), your Local Sites folder, which password-manager CLIs are installed, how wp2next was installed |
 | Writes | Your user config: `~/.config/wp2next/config.json` (Windows: `C:\Users\<you>\.config\wp2next\config.json`; or `$XDG_CONFIG_HOME/wp2next/config.json`). Never a password, token or key |
 
@@ -32,7 +32,10 @@ Saves your default answers once (accounts, plans, secret store, tracking, mode),
 6. **Offers companion skills** (optional): build helpers, a Vercel deploy helper, after-parity review
    skills, browser checks, a writing helper and Resend's email skill. You can pick none and say
    whether to be asked again later. See [Companion skills](../../guides/companion-skills.md).
-7. **Runs [`doctor`](doctor.md)** and lists anything missing, with the fix.
+7. **Offers to install Impeccable** when the quality checks include it (the recommended answer).
+   `critique`, `audit`, `polish`, `facelift` and phase 10 run on it; without it they use a shorter
+   built-in checklist. See [Impeccable](../../guides/companion-skills.md#impeccable-design-reviews-and-redesigns).
+8. **Runs [`doctor`](doctor.md)** and lists anything missing, with the fix.
 
 `init` saves defaults only. The questions about one particular site (its tracking IDs, consent banner,
 form destinations, AI-crawler policy, compliance regions, handoff dates) are asked by

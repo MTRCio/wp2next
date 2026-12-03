@@ -10,6 +10,13 @@ Checks that your computer can run a migration and tells you exactly how to fix a
 | Reads | Your user config, installed tools and their versions, login status (account names only), your secret store, Local, browser and Lighthouse tooling, MCP servers, companion skills, every wp2next copy on the machine; inside a project also its Node/pnpm pins, form keys (names only) and internal routes |
 | Writes | Nothing. With `--fix`, only the installs you approve |
 
+**Impeccable gets its own check.** [Impeccable](https://github.com/pbakaus/impeccable) is the free,
+open-source (Apache-2.0) design skill by [Paul Bakaus](https://www.paulbakaus.com) that powers
+[`critique`](critique.md), [`audit`](audit.md), [`polish`](polish.md) and [`facelift`](facelift.md).
+It's an independent project, not made by or affiliated with MTRC or wp2next; wp2next uses it as a
+companion skill. What it is and how to install it: [Impeccable in the companion skills
+guide](../../guides/companion-skills.md#impeccable-design-reviews-and-redesigns).
+
 ## What it does
 
 It runs every check, never stops at the first problem, and prints one table: FAIL rows first (these
@@ -27,8 +34,13 @@ What it checks:
 - **Secret store:** that the backend in your config is installed and signed in.
 - **Local:** the Local app and your sites folder. `doctor <site>` also checks that site is running and
   that its database is reachable.
-- **Browser, Lighthouse and compliance tooling**, SEO and content scripts, optional design tooling
-  (impeccable), MCP servers and companion skills.
+- **Browser, Lighthouse and compliance tooling**, SEO and content scripts, MCP servers and companion
+  skills.
+- **Impeccable (optional):** whether it's installed and its version (below 4.4 it suggests an
+  update). If it's missing you get a WARN, not a FAIL, with the install command for your AI tool.
+  When it's installed or recommended, it also tells you about Impeccable's telemetry (on by default,
+  anonymous) and the design hook its installer can add. Skipped when `quality.useImpeccable` is
+  `false`.
 - **wp2next itself:** installed version vs the newest release, whether two copies are installed (they
   can load different versions), and whether the install method matches your config. No network is a
   WARN ("couldn't check for updates"), not a FAIL.

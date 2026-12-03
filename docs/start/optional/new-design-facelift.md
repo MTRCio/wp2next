@@ -5,7 +5,7 @@ By default wp2next makes the new site look like the old one. A facelift gives it
 design** instead, while keeping everything that makes it work: the content, the pages, the web
 addresses, the search setup, the forms and the tracking.
 
-**Time:** longer than a like-for-like move, because it needs design decisions and your approval before the build · **Cost:** the design tool is free and open source · **You need:** the free impeccable design skill, and someone who can approve a new look
+**Time:** longer than a like-for-like move, because it needs design decisions and your approval before the build · **Cost:** the design tool is free and open source · **You need:** the free [Impeccable](https://github.com/pbakaus/impeccable) design skill, and someone who can approve a new look
 
 ## When you'd want it
 
@@ -29,17 +29,21 @@ wp2next asks before making one and writes it down.
 
 ## What it costs
 
-The facelift uses **impeccable**, a free, open-source design skill for AI tools
-([github.com/pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0).
+The design work in a facelift is done by **Impeccable**, an add-on (a "skill") that teaches your AI
+tool how to review and redesign websites. [Paul Bakaus](https://www.paulbakaus.com) created it and
+shares it under the Apache-2.0 license. It's a separate project, not made by the wp2next team, and
+wp2next leans on it for every design step.
+If you don't install it, wp2next uses its own built-in checklists instead. More about it:
+[Impeccable in the companion skills guide](../../guides/companion-skills.md#impeccable-design-reviews-and-redesigns).
 
 > [!NOTE]
-> impeccable records anonymous usage data by default (which design directions were shown and picked).
+> Impeccable records anonymous usage data by default (which design directions were shown and picked).
 > To turn it off, run `pnpm dlx impeccable telemetry off` in the project folder, or set
-> `DO_NOT_TRACK=1` (checked 2026-12).
+> `DO_NOT_TRACK=1` (checked 2026-12, [impeccable.style/docs](https://impeccable.style/docs/)).
 
 ## Do this
 
-1. Install impeccable. `doctor` tells you if it's missing. From the project folder:
+1. Install Impeccable. `doctor` tells you if it's missing. From the project folder:
 
    ```bash
    pnpm dlx impeccable install

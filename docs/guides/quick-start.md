@@ -296,7 +296,8 @@ It asks about 15 questions in five batches (role, GitHub, plans, ownership and s
 parity mode, tracking, quality, agent, folders, naming), each with the recommended answer first. It
 writes only the user config, `~/.config/wp2next/config.json` (or `$XDG_CONFIG_HOME/wp2next/config.json`;
 on Windows `C:\Users\<you>\.config\wp2next\config.json`),
-which never holds secrets, then offers companion skills and runs `doctor`. Nothing is created in any
+which never holds secrets, then offers companion skills, offers to install Impeccable when
+`quality.useImpeccable` is on, and runs `doctor`. Nothing is created in any
 account.
 
 Defaults that fit most agencies and freelancers (the interview's recommendations, in config-key form):
@@ -312,7 +313,7 @@ Defaults that fit most agencies and freelancers (the interview's recommendations
 | Forms | `forms.destinations` | `["resend"]` | Email is the safety net; HubSpot and monday.com go after it as CRM copies |
 | Parity mode | `parity.defaultMode` | `pixel` | `faithful` and `facelift` are per-site choices too |
 | Tracking | `tracking.analytics`, `tracking.tagManager` | GA4 + GTM | You confirm the stack per site in `migrate` |
-| Quality | `quality.wcag`, `quality.useImpeccable` | `2.2-AA`, `true` | impeccable powers `critique`, `audit` and `polish` |
+| Quality | `quality.wcag`, `quality.useImpeccable` | `2.2-AA`, `true` | [Impeccable](https://github.com/pbakaus/impeccable), a design skill by Paul Bakaus, powers `critique`, `audit`, `polish` and `facelift` ([more](companion-skills.md#impeccable-design-reviews-and-redesigns)) |
 | Naming | `naming.*`, `secrets.namespace` | repo `{code}-site`, Vercel `{code}-web`, Sanity `{code}`, Studio `{code}.sanity.studio`, secrets `wp2next/{code}` | `{code}` is the short site code |
 
 Useful variants:
@@ -334,7 +335,7 @@ wp2next doctor
 ```
 
 It checks Node, pnpm, Python, Git, (on Windows) PowerShell, execution policy, winget and long paths, the `gh`/`vercel`/`sanity` logins, Local, your secret store, form
-keys inside a project (names only), Playwright, Chrome for Lighthouse, companion skills, impeccable,
+keys inside a project (names only), Playwright, Chrome for Lighthouse, companion skills, Impeccable,
 and whether wp2next is out of date or installed twice. It changes nothing and links each fix.
 
 ## migrate
