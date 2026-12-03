@@ -152,6 +152,43 @@ Things to know:
   private. It also turns non-admins into Viewers.
 - Sanity's pages don't say whether commercial use is allowed on Free. We couldn't confirm it either way.
 
+### Sanity through the Vercel Marketplace
+
+Since February 2026 you can also add Sanity from the Vercel Marketplace
+([vercel.com/marketplace/sanity](https://vercel.com/marketplace/sanity), checked 2026-12). It offers
+two setups:
+
+- **Create a new Sanity account.** Vercel creates the Sanity account and project from your Vercel
+  login, and Sanity is billed on your Vercel invoice: Free or Growth, with Enterprise through Sanity
+  ([sanity.io/vercel-cms](https://www.sanity.io/vercel-cms), checked 2026-12).
+- **Link an existing Sanity account.** It connects a project you already have, and billing stays
+  with Sanity.
+
+Either way it adds the project ID, the dataset and a read and a write token to the Vercel project as
+environment variables ([Sanity's guide](https://www.sanity.io/docs/developer-guides/vercel-integration),
+checked 2026-12).
+
+wp2next doesn't use it, and we suggest you don't add it to a wp2next site:
+
+- **It saves little.** wp2next still creates the Studio deploy token, the webhook secret, the CORS
+  origins and the API version itself. The integration's names for the Studio's variables differ from
+  the ones wp2next uses, and connecting it to a project that already has variables with the same
+  names stops with an error ([Vercel CLI docs](https://vercel.com/docs/cli/integration), checked
+  2026-12).
+- **It puts a write token in Vercel** for every environment, and the Vercel CLI copies it to your
+  computer with `vercel env pull`. wp2next keeps write tokens in your secret store instead (see
+  [secrets.md](secrets.md)).
+- **Removing it deletes your content.** For a project billed through Vercel, uninstalling the
+  integration in Vercel deletes the Sanity project, and plan changes happen only in Vercel
+  ([Sanity: projects and billing](https://www.sanity.io/docs/platform-management/projects-organizations-and-billing),
+  checked 2026-12).
+- **It doesn't hand over.** Integrations stay behind when a Vercel project moves to another team
+  ([Vercel: transferring projects](https://vercel.com/docs/projects/transferring-projects), checked
+  2026-12), and neither company documents a way to move a Vercel-billed Sanity project into a
+  client's own Sanity organization or onto direct Sanity billing.
+
+We'll look at it again as the integration changes.
+
 ## Forms: Resend, HubSpot, monday.com
 
 Every form on the new site posts to the site's own `/api/contact` route, which sends it to the
