@@ -9,7 +9,7 @@
       "name": "wp2next",
       "source": "./",
       "description": "Move a WordPress site to Next.js 16 + Sanity on Vercel, with pixel-parity, faithful or facelift modes. Forms go to Resend email, HubSpot, monday.com or a webhook. Works with Claude Code, Codex, Cursor and other agents. Commands: init, doctor, migrate, status, tracking, seo, content, critique, audit, polish, facelift, optimize, compliance, handoff, upgrade, update, changelog, uninstall, report, feedback, contribute, help.",
-      "version": "2.0.0"
+      "version": "2.1.0"
     }
   ]
 }

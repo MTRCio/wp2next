@@ -4,7 +4,7 @@ description: Move a WordPress site to Next.js 16 + React 19 + Sanity on Vercel (
 argument-hint: "[init | doctor | migrate | status | tracking | seo | content | critique | audit | polish | facelift | optimize | compliance | handoff | upgrade | update | changelog | uninstall | report | feedback | contribute | help] [args]"
 license: MIT
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   homepage: "https://github.com/MTRCio/wp2next"
 ---
 
