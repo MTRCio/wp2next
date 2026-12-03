@@ -17,6 +17,8 @@ between that version and the installed one.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-03
+
 ### Changed
 
 - **`contribute` fills in the new pull request checklist.** It names the AI tool it ran in and
@@ -26,7 +28,6 @@ between that version and the installed one.
   license and source, says where wp2next uses it (`critique`, `audit`, `polish`, `facelift`,
   `migrate` phase 10, `doctor`, `init`), points to `references/impeccable.md` for detail, and tells
   the agent to name Impeccable as the source when a report or summary carries its findings.
-
 - **`init` offers to install Impeccable.** When `quality.useImpeccable` is on (the recommended
   answer), `init` now checks for Impeccable and, if it's missing or older than 4.4, offers the
   install or update for your AI tool. Before, nothing installed it, so `critique`, `audit`,
@@ -476,5 +477,6 @@ its branch:
 6. Verifies `pnpm lint`, `pnpm typecheck` and the production build, then re-runs parity against
    the baseline.
 
-[Unreleased]: https://github.com/MTRCio/wp2next/compare/wp2next--v2.0.0...HEAD
+[Unreleased]: https://github.com/MTRCio/wp2next/compare/wp2next--v2.1.0...HEAD
+[2.1.0]: https://github.com/MTRCio/wp2next/compare/wp2next--v2.0.0...wp2next--v2.1.0
 [2.0.0]: https://github.com/MTRCio/wp2next/releases/tag/wp2next--v2.0.0
